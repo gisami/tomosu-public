@@ -4,25 +4,42 @@
 <meta charset="utf-8">
 <title>TOMOSU(灯す、共に住まう)</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
+<meta name="description" content="食事付きの、身軽な暮らしのシェアハウス。準備中です。">
 <style>
-body{margin:0;background:#faf8f4;color:#2a2622;font:16px/1.8 "Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
-header{background:linear-gradient(135deg,#b8651b,#e0983f);color:#fff;padding:32px 20px}
-header div,main{max-width:680px;margin:0 auto}
-h1{margin:0;font-size:26px}header p{margin:8px 0 0}
-main{padding:10px 16px 60px}
-section{background:#fff;border:1px solid #e4ded4;border-radius:14px;padding:16px;margin:16px 0}
-h2{margin:0 0 6px;font-size:19px}
-.note{font-size:13px;color:#6b645c}
+:root{--bg:#fbf8f3;--ink:#2b2622;--sub:#7a7167;--line:#ece4d8;--acc:#c0692a;--soft:#f6ead9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;-webkit-font-smoothing:antialiased}
+.hero{min-height:86vh;display:flex;flex-direction:column;justify-content:center;padding:48px 24px;background:radial-gradient(circle at 80% 10%,#f7d9a8 0,transparent 45%),radial-gradient(circle at 10% 90%,#f3c9a4 0,transparent 40%),var(--bg)}
+.hero>div{max-width:640px;margin:0 auto;width:100%}
+.flame{width:14px;height:14px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:var(--acc);box-shadow:0 0 18px 6px rgba(192,105,42,.35);margin-bottom:22px}
+h1{margin:0;font:700 clamp(40px,12vw,72px)/1.1 "Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:.06em}
+.read{color:var(--sub);font-size:14px;letter-spacing:.18em;margin:6px 0 28px}
+.lead{font-size:clamp(20px,5.2vw,26px);line-height:1.8;font-weight:600;margin:0}
+.badge{display:inline-block;margin-top:28px;padding:4px 14px;border:1px solid var(--acc);border-radius:99px;color:var(--acc);font-size:13px;letter-spacing:.1em}
+main{max-width:640px;margin:0 auto;padding:56px 24px 40px}
+h2{font:600 13px/1 sans-serif;letter-spacing:.3em;color:var(--acc);margin:0 0 20px}
+.card{display:flex;gap:18px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 20px;margin:14px 0;box-shadow:0 6px 20px rgba(120,80,30,.06)}
+.card .n{flex:none;width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--acc);font:700 18px/44px serif;text-align:center}
+.card h3{margin:0 0 2px;font-size:18px}
+.card p{margin:0;color:var(--sub);font-size:15px;line-height:1.8}
+footer{text-align:center;color:var(--sub);font-size:13px;padding:30px 24px 60px}
 </style>
 </head>
 <body>
-<header><div><h1>TOMOSU(灯す、共に住まう)</h1><p>食事付きの、身軽な暮らしのシェアハウス。ただいま準備中です。</p></div></header>
+<section class="hero"><div>
+<div class="flame" aria-hidden="true"></div>
+<h1>TOMOSU</h1>
+<p class="read">灯す、共に住まう</p>
+<p class="lead">持たなくても、暮らせる。<br>帰ると、あたたかいごはんがある。</p>
+<span class="badge">ただいま準備中</span>
+</div></section>
 <main>
-<section><h2>身軽な暮らし</h2><p>家具・家電・光熱費は込み。持たなくても、すぐに暮らし始められます。</p></section>
-<section><h2>温かい食事</h2><p>寮母さんがつくる、体にやさしいごはん。</p></section>
-<section><h2>気の向いたときだけの交流</h2><p>イベントへの参加は強制しません。ひとりの時間も、誰かと過ごす時間も、自分で選べます。</p></section>
-<p class="note">このページは公開用です。詳細が決まり次第、更新します。</p>
+<h2>THREE THINGS</h2>
+<div class="card"><div class="n">1</div><div><h3>身軽な暮らし</h3><p>家具・家電・光熱費は込み。荷物ひとつで、すぐに暮らし始められます。</p></div></div>
+<div class="card"><div class="n">2</div><div><h3>あたたかい食事</h3><p>寮母さんがつくる、体にやさしいごはん。</p></div></div>
+<div class="card"><div class="n">3</div><div><h3>気の向いたときだけの交流</h3><p>イベントへの参加は強制しません。ひとりの時間も、誰かと過ごす時間も、自分で選べます。</p></div></div>
 </main>
+<footer>詳細が決まり次第、このページでお知らせします。</footer>
 </body>
 </html>
