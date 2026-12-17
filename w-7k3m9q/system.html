@@ -9,53 +9,81 @@
 </head>
 <body>
 <header><div><h1><span class="dot"></span>TOMOSU 二人用ページ</h1><p>二人用 ・ 最終更新 2026-12-17 ・ 人の情報とパスワード類は載せていません</p></div></header>
-<div class="tabbar"><div class="tabs"><a href="index.html">ねらい</a><a href="scale.html">事業の姿</a><a href="roadmap.html">工程</a><a href="meetings.html">会議の歩み</a><a href="channels.html">チャンネル</a><a href="tasks.html">タスク</a><a href="roles.html">役割</a><a href="open.html">未解決</a><a href="system.html" aria-current="page">しくみ</a></div></div>
+<div class="tabbar"><div class="tabs"><a href="index.html">ねらい</a><a href="scale.html">事業の姿</a><a href="roadmap.html">工程</a><a href="meetings.html">会議の歩み</a><a href="channels.html">チャンネル</a><a href="visits.html">視察・類似</a><a href="tasks.html">タスク</a><a href="roles.html">役割</a><a href="open.html">未解決</a><a href="history.html">更新履歴</a><a href="system.html" aria-current="page">しくみ</a></div></div>
 <main>
 <p class="k">HOW IT WORKS</p>
-<p class="hero">会話はSlack、決定はGitHub、<br>重いものはドライブ。</p>
-<p class="note">二人の情報を迷子にしないための、いまの仕組みです。</p>
+<p class="hero">置き場は4つ。<br>見られる人が、はっきり違います。</p>
+<p class="note">いちばん混ざりやすいのが、GitHubの「非公開」と「公開」。この図で分けて覚えてください。</p>
 
-<p class="k">3つの置き場</p>
-<div class="trio">
-<div class="box ac"><b>Slack</b><span>日々のやり取り。気軽に話す場所。</span></div>
-<div class="box dk"><b>GitHub</b><span>決定事項・議事録の正本。履歴が残る。</span></div>
-<div class="box ac"><b>Googleドライブ</b><span>写真・Excel・契約書など重いもの。</span></div>
+<div class="zone pri">
+<span class="lock">🔒 非公開 ・ 二人だけ</span>
+<h3>GitHub「tomosu-shared」</h3>
+<p>招待された二人だけが開ける。URLを知っていても、ログインしていない人には見えません。</p>
+<div class="box"><b>正本の置き場</b><span>現行方針・議事録・手順書・社内用ページ。人の情報を扱ってよいのは、非公開側だけ。</span></div>
+</div>
+
+<div class="zone pub">
+<span class="lock">🌐 公開 ・ URLを知る人は誰でも</span>
+<h3>GitHub「tomosu-public」</h3>
+<p>公開リポジトリ。ここに置いたものは、URLさえわかれば誰でも開けます。同じ置き場に、ページが2種類あります。</p>
+<div class="box"><b>① 公開ページ(紹介用)</b><span>コンセプトだけ。見せてよいことしか置かない。 gisami.github.io/tomosu-public/</span></div>
+<div class="box"><b>② 二人用ページ(この画面)</b><span>公開の置き場にあるが、URLが長く推測されにくい。検索に出ない設定で、どこからもリンクしていない。</span></div>
+</div>
+
+<div class="zone drv">
+<span class="lock">📁 非公開 ・ 共有した人だけ</span>
+<h3>Googleドライブ「01_シェアハウス_TOMOSU」</h3>
+<p>重い資料と、Slackの全文バックアップ。</p>
+<div class="box"><b>Slackの全文(人名入り)</b><span>Slackの無料プランは90日で履歴が消えるため、全文を毎朝ここへ残す。ドライブは非公開なので、人名も含めて保存。</span></div>
+</div>
+
+<div class="zone drv">
+<span class="lock">💬 Slack ・ ワークスペースの参加者</span>
+<h3>Slack「シェアハウス事業」</h3>
+<p>日々のやり取り。決まったことだけ、上の置き場に書く。</p>
+</div>
+
+<p class="k">「公開ページ」ってなに?</p>
+<div class="card"><h3>インターネットに置いてあって、URLを知っていれば誰でも開ける</h3><ul>
+<li>ログインはいりません。スマホでもPCでも、URLを開くだけ</li>
+<li>二人用ページは、Googleなどの検索に出ないよう設定し、どこにもリンクを載せていません</li>
+<li>ただし「検索に出ない」は鍵ではありません。URLが人に伝われば、見られます</li>
+<li>だから、ここには人の情報(実名・連絡先)とパスワード類は載せません。事業の考え・数字・物件の概要は載せています</li></ul></div>
+<div class="who">
+<div class="card"><h3>🔒 非公開のGitHub</h3><p>見られる人: 招待した二人だけ</p></div>
+<div class="card"><h3>🌐 公開ページ</h3><p>見られる人: URLを知る人すべて。検索にも出る(紹介用)</p></div>
+<div class="card"><h3>🌐 二人用ページ</h3><p>見られる人: URLを知る人すべて。ただし検索に出ず、リンクもなし</p></div>
 </div>
 
 <p class="k">情報の流れ</p>
 <div class="flow">
 <div class="box"><b>① Slackで相談する</b><span>思いつき・連絡・相談はここ</span></div>
-<div class="arr">▼<small>決まったことだけ</small></div>
-<div class="box"><b>② 各自のClaudeに「GitHubに反映して」</b><span>決定・新情報を整理して保存してくれる</span></div>
+<div class="arr">▼<small>毎朝4:30に、全文を自動でドライブへ</small></div>
+<div class="box ac"><b>② Googleドライブに全文が残る(非公開)</b><span>90日で消えるSlackの履歴を、人名入りでそのまま保存</span></div>
+<div class="arr">▼<small>各自のClaudeに「GitHubに反映して」</small></div>
+<div class="box dk"><b>③ 非公開のGitHub(tomosu-shared)に決定を保存</b><span>最新の方針は「現行方針」。置き換わった案は「過去の案」に残す</span></div>
+<div class="arr">▼<small>公開してよい形に直して</small></div>
+<div class="box"><b>④ 二人用ページ(公開リポジトリ)に反映</b><span>人名を伏せたチャンネル要約、会議の歩み、視察の評価など</span></div>
+</div>
+
+<p class="k">更新履歴(昨日との違い)</p>
+<div class="card"><h3>毎朝、全ページを見比べて記録</h3><p>二人用ページのHTML全体を、前日の状態と自動で見比べ、「どのページの何が変わったか」を<a href="history.html">更新履歴</a>に日付ごとに足します。</p></div>
+
+<p class="k">朝を待たずに、今すぐ更新する</p>
+<p class="note">Slackの話は、ふつう翌朝には反映されます。待てないときは、Claudeにこう頼んでください。</p>
+<div class="say">「GitHubを今すぐ更新して」</div>
+<div class="flow step">
+<div class="box"><b>Slackの最新を、いま取り込む</b><span>朝の自動取得を、その場で動かす</span></div>
 <div class="arr">▼</div>
-<div class="box dk"><b>③ GitHub(非公開)に保存</b><span>最新の方針は「現行方針」ファイル。置き換わった古い案は「過去の案」に残す</span></div>
-<div class="arr">▼<small>見せるときは</small></div>
-<div class="box"><b>④ 見やすいページ・PDFにする</b><span>スマホで読める形。「PDFにして」で作成</span></div>
-</div>
-
-<p class="k">TOMOSU Bot(Slackの自動バックアップ)</p>
-<div class="flow">
-<div class="box"><b>Slack</b><span>全チャンネルの会話</span></div>
-<div class="arr">▼<small>毎朝4:30(日本時間)に自動で</small></div>
-<div class="box ac"><b>TOMOSU Bot + 自動実行の仕組み</b><span>前日までの会話を読み取り、整理する</span></div>
+<div class="box"><b>ドライブの全文バックアップも、いま更新</b><span>人名入りの全文(非公開)</span></div>
 <div class="arr">▼</div>
-<div class="box"><b>Googleドライブの「チャンネル別」フォルダ</b><span>チャンネルごとに保存。個人情報は書き出さない設定</span></div>
+<div class="box"><b>二人用ページを作り直し、更新履歴にも記録</b><span>チャンネル要約・各ページ・更新履歴</span></div>
+<div class="arr">▼</div>
+<div class="box dk"><b>「提案(Pull Request)」として出す</b><span>公開される内容なので、確認ボタンで承認してから反映。承認するまで公開は変わらない</span></div>
 </div>
-<div class="card"><h3>ポイント</h3><ul>
-<li>会話の生ログはGitHubには入れず、ドライブにだけ置く</li>
-<li>パスワード・鍵は、本人がGitHubの安全な保管場所に登録。誰にも渡さない</li>
-<li>朝のバックアップを読ませれば、Claudeが「昨日の論点」を拾える</li></ul></div>
+<p class="note">反映のあと、ページに出るまで1〜2分かかることがあります(目安・未確認)。</p>
 
-<p class="k">それぞれの役割</p>
-<div class="card">
-<div class="item"><span>Slack<small>会話・連絡。決まったことは一言で共有</small></span></div>
-<div class="item"><span>GitHub(非公開)<small>正本。二人とも読み書きできる。変更の履歴が残る</small></span></div>
-<div class="item"><span>公開ページ<small>公開してよいコンセプトだけ。内部情報は置かない</small></span></div>
-<div class="item"><span>Googleドライブ<small>重い資料とSlackのバックアップ。共有済み</small></span></div>
-<div class="item"><span>Claude<small>整理・保存・ページ作成・PDF化を手伝う</small></span></div>
-</div>
-
-<p class="k">更新のしかた</p>
+<p class="k">そのほかの合言葉</p>
 <div class="say">「今の内容をGitHubに反映して」</div>
 <div class="say">「GitHubの最新を読んで」</div>
 <div class="say">「PDFにして」</div>
@@ -69,12 +97,12 @@
 <p class="k">守ること</p>
 <div class="card"><ul>
 <li>パスワード・鍵・トークンは、どこにも書かない</li>
-<li>個人名・連絡先・住所・私的な情報は書かない</li>
-<li>公開設定の変更や外部への送信は、本人の確認を取ってから</li>
-<li>この二人用ページは公開リポジトリにあり、URLを知っていれば誰でも開ける。人の情報とパスワード類は載せない</li></ul></div>
+<li>人の情報(実名・連絡先)は、公開側に書かない。ドライブの全文バックアップ(非公開)にだけ残す</li>
+<li>公開される内容が変わるときは、先に確認してから反映する</li>
+<li>確認できていないことは、確定のように書かない</li></ul></div>
 
-<p class="note">将来の候補(未実施): GitHub更新時にSlackへ通知、朝のバックアップから前日の論点を自動要約。</p>
-<div class="pn"><a href="open.html">← 未解決</a><span style="flex:1"></span></div>
+<p class="note">将来の候補(未実施): GitHub更新時にSlackへ通知。</p>
+<div class="pn"><a href="history.html">← 更新履歴</a><span style="flex:1"></span></div>
 </main>
 </body>
 </html>

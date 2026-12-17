@@ -1,0 +1,36 @@
+name: daily-history
+# 二人用ページの全ページを前日の状態と見比べ、「更新履歴」ページに自動で足す。
+# 毎朝4:50(日本時間)=19:50 UTC。Slackバックアップ(4:30)と、朝の定期実行のあと。
+# 「GitHubを今すぐ更新して」のときは、Actionsタブの「Run workflow」(workflow_dispatch)でも動く。
+# 内容は、すでに公開済み(確認・マージ済み)のページの差分だけ。人名・連絡先・トークンの検査を通らなければ公開しない。
+on:
+  schedule:
+    - cron: "50 19 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: daily-history
+  cancel-in-progress: false
+jobs:
+  history:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 前日との差分を記録
+        run: python3 tools/update_history.py
+      - name: 人名・連絡先・トークンの検査
+        env:
+          NAME_BLOCKLIST: ${{ secrets.NAME_BLOCKLIST }}
+        run: python3 tools/check_public.py
+      - name: 変更があれば main に載せる
+        run: |
+          git config user.name "tomosu-history-bot"
+          AT="@"; git config user.email "tomosu-history-bot${AT}users.noreply.github.com"
+          git add w-7k3m9q
+          git diff --cached --quiet || (git commit -m "history: $(TZ=Asia/Tokyo date +%Y-%m-%d) 更新履歴を追記 [skip ci]" && git push)

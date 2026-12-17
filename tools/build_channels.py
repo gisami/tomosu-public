@@ -6,7 +6,7 @@ import json, glob, html, os, re, sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "w-7k3m9q")
 E = html.escape
 TABS = [("index","ねらい"),("scale","事業の姿"),("roadmap","工程"),("meetings","会議の歩み"),
-        ("channels","チャンネル"),("tasks","タスク"),("roles","役割"),("open","未解決"),("system","しくみ")]
+        ("channels","チャンネル"),("visits","視察・類似"),("tasks","タスク"),("roles","役割"),("open","未解決"),("history","更新履歴"),("system","しくみ")]
 ORDER = ["all","idea","property","general"]
 
 def tabbar(cur):
@@ -35,6 +35,7 @@ def page(title, cur, body, updated):
 
 def load():
     ch = [json.load(open(f, encoding="utf-8")) for f in glob.glob(os.path.join(ROOT, "data", "*.json"))]
+    ch = [c for c in ch if "slug" in c]   # visits.json・history.json は別のスクリプトが読む
     ch.sort(key=lambda c: ORDER.index(c["slug"]) if c["slug"] in ORDER else 99)
     return ch
 
@@ -82,7 +83,7 @@ def main():
     # 既存ページのタブ行を最新にそろえる
     for p in glob.glob(os.path.join(ROOT, "*.html")):
         name = os.path.basename(p)[:-5]
-        if name.startswith("ch-") or name == "channels":
+        if name.startswith(("ch-", "visit-")) or name == "channels":
             continue
         s = open(p, encoding="utf-8").read()
         s2 = re.sub(r'<div class="tabbar">.*?</div></div>', lambda m: tabbar(name), s, count=1, flags=re.S)

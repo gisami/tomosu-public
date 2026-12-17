@@ -1,0 +1,105 @@
+{
+ "note": "二人用ページの変更履歴。tools/update_history.py が自動で足します。",
+ "days": [
+  {
+   "date": "2026-12-17",
+   "pages": [
+    {
+     "page": "system.html",
+     "title": "しくみ",
+     "status": "changed",
+     "added": [
+      "置き場は4つ。",
+      "見られる人が、はっきり違います。",
+      "いちばん混ざりやすいのが、GitHubの「非公開」と「公開」。この図で分けて覚えてください。",
+      "🔒 非公開 ・ 二人だけ",
+      "GitHub「tomosu-shared」",
+      "招待された二人だけが開ける。URLを知っていても、ログインしていない人には見えません。"
+     ],
+     "more_added": 62,
+     "removed": [
+      "会話はSlack、決定はGitHub、",
+      "重いものはドライブ。",
+      "二人の情報を迷子にしないための、いまの仕組みです。",
+      "3つの置き場",
+      "Slack",
+      "日々のやり取り。気軽に話す場所。"
+     ],
+     "more_removed": 41
+    },
+    {
+     "page": "visit-capsule-vendor.html",
+     "title": "Cosmonde(カプセル設備の候補・京都)",
+     "status": "new",
+     "added": [],
+     "more_added": 29,
+     "removed": [],
+     "more_removed": 0
+    },
+    {
+     "page": "visit-dormy.html",
+     "title": "ドーミー(共立メンテナンス)",
+     "status": "new",
+     "added": [],
+     "more_added": 29,
+     "removed": [],
+     "more_removed": 0
+    },
+    {
+     "page": "visit-kabocha.html",
+     "title": "かぼちゃの馬車(スマートデイズ)",
+     "status": "new",
+     "added": [],
+     "more_added": 29,
+     "removed": [],
+     "more_removed": 0
+    },
+    {
+     "page": "visit-oakhouse.html",
+     "title": "オークハウス",
+     "status": "new",
+     "added": [],
+     "more_added": 29,
+     "removed": [],
+     "more_removed": 0
+    },
+    {
+     "page": "visit-share-link-ibaraki.html",
+     "title": "シェアリンク茨木",
+     "status": "new",
+     "added": [],
+     "more_added": 29,
+     "removed": [],
+     "more_removed": 0
+    },
+    {
+     "page": "visit-social-apartment.html",
+     "title": "ソーシャルアパートメント",
+     "status": "new",
+     "added": [],
+     "more_added": 29,
+     "removed": [],
+     "more_removed": 0
+    },
+    {
+     "page": "visit-tokyo-youtube.html",
+     "title": "YouTubeで見た東京のシェアハウス",
+     "status": "new",
+     "added": [],
+     "more_added": 29,
+     "removed": [],
+     "more_removed": 0
+    },
+    {
+     "page": "visits.html",
+     "title": "視察・類似",
+     "status": "new",
+     "added": [],
+     "more_added": 90,
+     "removed": [],
+     "more_removed": 0
+    }
+   ]
+  }
+ ]
+}
