@@ -17,6 +17,8 @@ jobs:
       - name: ページが元データと一致しているか
         run: |
           python3 tools/build_channels.py
+          python3 tools/build_visits.py
+          python3 tools/update_history.py --render-only
           git diff --exit-code || (echo "ページが古いです。python3 tools/build_channels.py を実行して含めてください" && exit 1)
       - name: 人名・連絡先・トークンの検査
         env:

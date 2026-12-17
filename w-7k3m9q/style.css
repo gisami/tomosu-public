@@ -56,3 +56,39 @@ main{padding:10px 16px 70px}
 .tl h3{margin:2px 0 2px;font-size:15px}
 .tl p{margin:0;font-size:14px;color:var(--sub)}
 @media print{.chcard,.tl div{break-inside:avoid}}
+/* 更新履歴 */
+.df{list-style:none;margin:10px 0 0;padding:0;font-size:14px}
+.df li{padding:5px 0 5px 22px;position:relative;line-height:1.6;border-top:1px dashed var(--line)}
+.df li:before{position:absolute;left:2px;font-weight:700}
+.df.add li{color:var(--ink)}.df.add li:before{content:"＋";color:var(--acc)}
+.df.del li{color:var(--sub);text-decoration:line-through;text-decoration-color:#c9bba8}.df.del li:before{content:"－";color:var(--sub)}
+.df li.more{color:var(--sub);text-decoration:none;font-size:12px}.df li.more:before{content:""}
+/* しくみ: 公開/非公開の図解 */
+.zone{border-radius:20px;padding:16px 16px 12px;margin:14px 0;position:relative}
+.zone>h3{margin:0 0 2px;font:700 17px/1.4 "Hiragino Mincho ProN","Yu Mincho",serif}
+.zone>p{margin:0 0 10px;font-size:13px;color:var(--sub)}
+.zone.pri{background:var(--ink);color:#fff}.zone.pri>p{color:#d8cfc4}
+.zone.pub{background:#fff;border:2px dashed var(--acc)}
+.zone.drv{background:var(--soft)}
+.zone .box{margin:8px 0}
+.zone.pri .box{background:#3a332d;border-color:#4a423b;box-shadow:none}.zone.pri .box b{color:#fff}.zone.pri .box span{color:#d8cfc4}
+.lock{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;padding:2px 10px;border-radius:99px;margin-bottom:8px}
+.pri .lock{background:var(--acc);color:#fff}.pub .lock{background:var(--soft);color:var(--acc)}.drv .lock{background:#fff;color:var(--ink)}
+.who{display:grid;grid-template-columns:1fr;gap:10px;margin:10px 0}
+@media(min-width:560px){.who{grid-template-columns:repeat(3,1fr)}}
+.who .card{margin:0}.who .card h3{font-size:15px}
+.step{counter-reset:s}.step .box{position:relative;padding-left:46px}
+.step .box:before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font:700 12px/22px sans-serif;text-align:center}
+/* 視察・類似事業 */
+.stars{color:var(--acc);letter-spacing:.1em;font-size:15px;white-space:nowrap}.stars s{text-decoration:none;color:#e2d6c4}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.chips span{font-size:11px;padding:2px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--sub)}
+.chips span.hot{background:var(--soft);border-color:var(--soft);color:var(--acc);font-weight:600}
+.vcard{display:block;color:inherit;text-decoration:none}
+.vcard h3{font:700 18px/1.4 "Hiragino Mincho ProN","Yu Mincho",serif;margin:2px 0}
+.axes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.axes div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.5}
+.axes b{display:block;color:var(--acc);font-size:12px}
+.ev{border-top:1px solid var(--line);padding:12px 0}.ev:first-child{border:0}
+.ev b{display:block;font-size:12px;color:var(--acc);margin-bottom:2px}.ev p{margin:0;font-size:15px;color:var(--ink)}
+@media print{.zone,.axes div,.df li{break-inside:avoid}.zone.pri{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
