@@ -1,0 +1,24 @@
+name: public-guard
+# 公開リポジトリに人名・連絡先・トークンが入っていないか、変更のたびに検査する。
+# 名前の禁止リストは、リポジトリの Settings > Secrets に NAME_BLOCKLIST(カンマ区切り)として登録する(任意)。
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: ページが元データと一致しているか
+        run: |
+          python3 tools/build_channels.py
+          git diff --exit-code || (echo "ページが古いです。python3 tools/build_channels.py を実行して含めてください" && exit 1)
+      - name: 人名・連絡先・トークンの検査
+        env:
+          NAME_BLOCKLIST: ${{ secrets.NAME_BLOCKLIST }}
+        run: python3 tools/check_public.py
