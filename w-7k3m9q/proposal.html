@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>TOMOSU 物件オーナー向け提案書(案)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#fbf8f3;--ink:#2b2622;--sub:#7a7167;--line:#ece4d8;--acc:#c0692a;--soft:#f6ead9;--neg:#b3341f;--pos:#2f6b4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
+header,main,.bar>div{max-width:720px;margin:0 auto}
+header{padding:26px 20px 12px}
+h1{margin:0;font:700 23px/1.4 "Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:.05em}
+header p{margin:4px 0 0;font-size:12px;color:var(--sub)}
+.bar{position:sticky;top:0;background:rgba(251,248,243,.96);border-bottom:1px solid var(--line);padding:10px 14px;z-index:5}
+.bar>div{display:flex;gap:6px 10px;flex-wrap:wrap}
+button{padding:6px 12px!important;font-size:13px!important}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;font-size:14px;padding:7px 15px;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.aud button[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
+main{padding:8px 16px 70px}
+.k{font:600 12px/1 sans-serif;letter-spacing:.25em;color:var(--acc);margin:22px 0 8px}
+.hero{font:700 22px/1.6 "Hiragino Mincho ProN","Yu Mincho",serif;margin:6px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:12px 0;box-shadow:0 4px 16px rgba(120,80,30,.05)}
+.big{font:700 40px/1.3 "Hiragino Mincho ProN","Yu Mincho",serif;color:var(--acc)}
+.big small{font-size:16px}
+.neg{color:var(--neg)}.pos{color:var(--pos)}
+.sub,.note{font-size:13px;color:var(--sub)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.num{background:var(--soft);border-radius:16px;padding:14px}
+.num b{display:block;font:700 22px/1.3 serif}.num span{font-size:12px;color:var(--sub)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}th{color:var(--sub);font-weight:600;font-size:12px}
+.sc{overflow-x:auto}
+.w{border-left:3px solid var(--acc);background:#fff;padding:6px 14px;margin:12px 0;font-size:14px}
+.un{background:#fff3cf;border-radius:6px;padding:0 7px;font-size:12px;color:#8a6d00}
+.in{display:none}body.internal .in{display:block}body.internal .out{display:none}
+@media print{.bar{display:none}.card,.num{box-shadow:none;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><p style="margin:0 0 8px"><a href="index.html" style="color:#7a7167;font-size:13px">← 二人用ページ(ねらい)へ</a></p><h1 id="ttl"></h1><p id="dt"></p></header>
+<div class="bar"><div>
+<div class="seg aud" id="aud"><button data-v="owner" aria-pressed="true">オーナー向け</button><button data-v="internal" aria-pressed="false">社内向け</button></div>
+<div class="seg" id="sz"><button data-v="0" aria-pressed="false">戸建て6室</button><button data-v="1" aria-pressed="true">小24室</button><button data-v="2" aria-pressed="false">中50室</button><button data-v="3" aria-pressed="false">大100室</button></div>
+<div class="seg" id="rt"><button data-v="7" aria-pressed="false">家賃7万</button><button data-v="8" aria-pressed="true">8万</button><button data-v="10" aria-pressed="false">10万</button></div>
+<div class="seg" id="gr"><button data-v="75" aria-pressed="true">保証75%</button><button data-v="65" aria-pressed="false">65%</button><button data-v="60" aria-pressed="false">60%</button><button data-v="50" aria-pressed="false">50%</button></div>
+</div></div>
+<main id="m"></main>
+<script>
+const S=[{n:"戸建て",r:6,t:"一軒家(住める人数の目安)"},{n:"小型",r:24,t:"居抜きの寮・社宅など"},{n:"中型",r:50,t:"一棟の建物を再生"},{n:"大型",r:100,t:"大きな一棟ビルを再生"}];
+const OP=2.5,OC=[.7,.85,.95];
+let st={a:"owner",s:1,p:8,g:75};
+const f=x=>(Math.round(x*10)/10).toLocaleString("ja-JP");
+const cl=v=>v<0?"neg":v>0?"pos":"";
+function render(){
+ const c=S[st.s],k=c.r,p=st.p,G=st.g/100,pay=k*p*G;
+ document.body.classList.toggle("internal",st.a==="internal");
+ document.getElementById("ttl").innerHTML=st.a==="owner"?"眠っている建物を、<br>人が集まる住まいに。":"ソーシャルアパートメント型<br>3パターンの収支(共同代表用)";
+ document.getElementById("dt").textContent="2026-12-21 ／ 案・数字はすべて仮 ／ 非公開";
+ let h=`<div class="k">${c.n}・${k}室 ／ ${c.t}</div>`;
+ if(st.a==="owner"){
+  h+=`<div class="hero">築古の寮や社宅を、共用部のある交流型の住まいに再生し、当社が一括で借り上げて運営します。</div>
+  <div class="card"><div class="sub">毎月のお支払い(満室家賃の${st.g}%)</div><div class="big">${f(pay)}<small>万円/月</small></div><div class="sub">年間 ${f(pay*12)}万円 ／ 込み家賃 月${p}万円 × ${k}室 = 満室家賃 ${f(k*p)}万円。入居率にかかわらず毎月同額(案)。</div></div>
+  <div class="k">こんな住まいにします(案)</div>
+  <div class="card"><b>プライベートと交流を両立</b><p class="sub">個室は共用部と分け、ラウンジ・ワークスペース・キッチンなどを24時間使える形に。駅から遠い、築年数が古い、といった弱みも、共用部とコミュニティで補います。</p></div>
+  <div class="card"><b>込みの家賃で、身軽に暮らせる</b><p class="sub">光熱費・家具家電・共用部の利用を込みにした家賃(月${p}万円)。荷物が少なくても、すぐ暮らし始められます。</p></div>
+  <div class="card"><b>運営はすべて当社</b><p class="sub">募集・入居手続き・清掃・入居者対応・コミュニティづくりまで。清掃は週数回の定期清掃を想定(案)。入居者向けのアプリで連絡します。</p></div>
+  <div class="card"><b>こんな建物が向いています</b><p class="sub">企業の寮・社宅、学生寮、一棟マンション、使われていない旅館や事務所の居抜きなど、20〜100室ほどの建物。</p></div>
+  <div class="w"><b>未確認・未決定</b><br>契約期間・見直し条件 ／ 改装費の負担(オーナー/当社) ／ 修繕と原状回復の分担 ／ 消防法・建築基準法への適合(寄宿舎に当たる場合) ／ 物件ごとの実際の室数と賃料</div>`;
+ }else{
+  const per=o=>k*(p*(o-G)-OP);
+  h+=`<div class="hero">${c.n}${k}室の月収支(万円)</div>
+  <div class="row"><div class="num"><span>オーナーへの保証(${st.g}%)</span><b>${f(pay)}</b></div><div class="num"><span>運営経費(1室${OP}万円)</span><b>${f(k*OP)}</b></div></div>
+  <div class="card"><div class="sc"><table><tr><th>入居率</th><th>収入</th><th>支出</th><th>収支</th></tr>${OC.map(o=>{const v=per(o);return `<tr><td>${o*100}%</td><td>${f(k*p*o)}</td><td>${f(pay+k*OP)}</td><td class="${cl(v)}"><b>${f(v)}</b></td></tr>`}).join("")}</table></div><p class="sub" style="margin-top:6px">${k<=6?"戸建て6室は、保証75%だと入居率95%でも赤字。規模が小さくても1室あたりの収支は変わらず、固定費(管理の人件費など)を入れるとさらに厳しい。":""} 同社の公開稼働率は96〜97.7%。うちは未実績のため、70〜95%で見ます。</p></div>
+  <div class="card"><div class="sub">全規模・入居率95%の月収支(家賃${p}万円・保証${st.g}%)</div><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px">${S.map(x=>{const v=x.r*(p*(.95-G)-OP);return `<div class="num"><span>${x.n}${x.r}室</span><b class="${cl(v)}">${f(v)}</b></div>`}).join("")}</div></div>
+  <div class="card"><b>黒字にできる保証率(入居率95%・家賃${p}万円)</b><p class="sub" style="margin:4px 0">保証率 ${f((.95-OP/p)*100)}% 以下なら黒字。入居率85%なら ${f((.85-OP/p)*100)}% 以下。</p><div class="sc"><table>${[75,65,60,55,50].map(g=>{const v=k*(p*(.95-g/100)-OP);return `<tr><td>保証${g}%</td><td class="${cl(v)}">${f(v)}</td></tr>`}).join("")}</table></div></div>
+  <div class="card"><b>ソーシャルアパートメントとの比較</b><div class="sc"><table><tr><th>項目</th><th>同社(公開情報)</th><th>うち(案)</th></tr><tr><td>規模</td><td>20〜100室</td><td>6(戸建て)/24/50/100室</td></tr><tr><td>家賃</td><td>約8〜10万(込み。例)</td><td>${p}万(込み)</td></tr><tr><td>稼働率</td><td>96〜97.7%</td><td>70〜95%で試算</td></tr><tr><td>形態</td><td>直営</td><td>一括借上</td></tr><tr><td>共用部</td><td>24時間・多様</td><td>未設計</td></tr></table></div><p class="sub" style="margin-top:6px">同社は築古の寮を再生し、自社サイトで集客して広告費を抑えています。オーナーとの契約形態は未確認。</p></div>
+  <div class="w"><b>経緯</b><br>保証80%→75%(経費込みで赤字のため。共同代表で判断)。家賃を光熱費込みにして経費を2.5万円(同社の光熱費例1.3万円+運営費。仮置き)に変更。12/21に同社型へ作り直し(規模24/50/100室・家賃8万円)。同日、小規模の例として一軒家6室を追加(赤字になることを示すため)。</div>
+  <div class="w"><b>前提(仮)</b><br>経費1室月${OP}万円(食事なし、要見積もり) ／ 保証は満室家賃に対する割合 ／ 初期投資(改装・家具家電)・借入返済・人件費・税は未算入 ／ 共用部の設計費・運営人員は未算入 ／ 消防法・建築基準法の確認が先。家賃保証はかぼちゃの馬車の教訓から慎重にしてきた形。</div>`;
+ }
+ document.getElementById("m").innerHTML=h;
+ for(const [id,key,cv] of [["aud","a",x=>x],["sz","s",Number],["rt","p",Number],["gr","g",Number]])
+  document.querySelectorAll("#"+id+" button").forEach(b=>b.setAttribute("aria-pressed",cv(b.dataset.v)===st[key]));
+}
+for(const [id,key,cv] of [["aud","a",x=>x],["sz","s",Number],["rt","p",Number],["gr","g",Number]])
+ document.getElementById(id).onclick=e=>{const b=e.target.closest("button");if(b){st[key]=cv(b.dataset.v);render()}};
+render();
+</script>
+</body></html>
