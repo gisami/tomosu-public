@@ -140,6 +140,33 @@
      "more_removed": 0
     }
    ]
+  },
+  {
+   "date": "2026-12-21",
+   "pages": [
+    {
+     "page": "index.html",
+     "title": "ねらい",
+     "status": "changed",
+     "added": [
+      "PROPOSAL",
+      "物件オーナー向け提案書(案)",
+      "規模・家賃・保証率を切り替えて、オーナー向けと社内向けの収支を見られます。数字はすべて仮。"
+     ],
+     "more_added": 0,
+     "removed": [],
+     "more_removed": 0
+    },
+    {
+     "page": "proposal.html",
+     "title": "TOMOSU 物件オーナー向け提案書(案)",
+     "status": "new",
+     "added": [],
+     "more_added": 4,
+     "removed": [],
+     "more_removed": 0
+    }
+   ]
   }
  ]
 }
