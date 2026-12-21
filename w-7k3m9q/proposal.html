@@ -91,6 +91,8 @@ th:first-child,td:first-child{text-align:left}th{color:var(--sub);font-weight:60
 @media print{.fold{display:block!important}.more{display:none}.sl{display:none}}
 .mt{margin:14px 0 4px;font-size:13px}.mt b{font-size:14px}.mt .un{margin-left:6px;font-size:11px;color:var(--acc)}.mt .mn{display:block;font-size:11px;color:var(--sub);margin-top:1px}
 .cmp.hd{margin-top:6px}.lv{color:#fff;font:700 18px/1 serif;border-radius:10px;padding:8px 0}
+.cmp.three{grid-template-columns:repeat(3,1fr)}.bn{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12px}.bn .bl{width:62px;color:var(--sub);flex:none}.bn .pp i{font-style:normal;font-size:13px;letter-spacing:0}.eq{display:inline-block;background:#e9e0d3;border-radius:6px;padding:2px 8px;margin-right:4px;font-size:12px}
+.rf{display:grid;gap:6px}.ri{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13px}.ri .rs{flex:none;color:#fff;font-size:11px;font-weight:700;border-radius:8px;padding:3px 7px;margin-top:1px}.ri .mn{display:block;font-size:11px;color:var(--sub)}
 </style>
 </head>
 <body>
@@ -110,6 +112,7 @@ const f=x=>(Math.round(x*10)/10).toLocaleString("ja-JP");
 const cl=v=>v<0?"neg":v>0?"pos":"";
 const room=o=>{const pre=st.p*o-C-st.f;return{pre,own:pre>0?pre*SH:0,ours:pre>0?pre*(1-SH):pre}};
 const BE=()=>(C+st.f)/st.p;
+const BE12=()=>(C+st.f+IVO/12/(1-SH))/st.p;
 const fold=(id,t,h)=>`<button class="more" data-f="${id}">${t} ${st.open[id]?"－":"＋"}</button><div class="fold ${st.open[id]?"on":""}" id="f-${id}">${h}</div>`;
 function ideals(){
  const M={d:"反映した",p:"案を入れた",n:"これから"};
@@ -163,11 +166,11 @@ function why(){
  <div class="keep"><b>理念</b> 持たない暮らしの豊かさ、人とのつながり、自由な交流。若者の頑張りを支える交流型の住まい。食事提供は、軌道に乗ってから(または大きな物件のみ)。単なる楽しい仕掛けではなく、意味のある交流を。</div>
  <div class="keep"><b>共用部を豪華に</b> 個室は絞り、共用部で学びと交流をつくる。理想はソーシャルアパートメント。</div>
  <div class="keep"><b>込みの家賃</b> 光熱費・家具家電込みで身軽に暮らせる。</div>
- <div class="keep"><b>広げる目標</b> 3年で10拠点、報酬は2人で2,000万円。大型は果敢に。</div>
+ <div class="keep"><b>広げる目標</b> 3年で10拠点。大型は果敢に。</div>
  <div class="k">変えたこと、そして理由(前回までの案との違い)</div>
  <div class="card"><b>1. オーナーへの支払い</b><div class="fr">前回まで: <b>満室家賃の80%を保証</b>(のち75%)</div><div class="fr">今回: <b>相場に近い固定+歩合</b></div><p class="sub">なぜ: 込みの家賃${p}万円の満室額の75%を払うと、経費と人件費を足して、入居率95%でも1室月${f(-(p*(.95-.75)-C))}万円の赤字。どの規模でも赤字でした。保証の基準を、光熱費や運営の分まで含む家賃ではなく、建物の相場賃料(築古の寮で月2〜4万円程度。未確認)に置き換えます。入居率が上がれば、利益の一部をオーナーに分けます(歩合)。</p></div>
  <div class="card"><b>2. 改装などの初期投資</b><div class="fr">前回まで: 当社が全額(1室163万円)</div><div class="fr">今回: <b>改装・共用部はオーナー、当社は家具家電と開業費(1室13万円)</b></div><p class="sub">なぜ: 当社が全額持つと、毎月が黒字でも回収に数十年かかり、資金も尽きます。オーナーには、空いた建物が毎月の賃料を生む点を提案します。</p></div>
- <div class="card"><b>3. 規模と攻め方</b><div class="fr">前回まで: 4〜15人の小さな拠点を多数</div><div class="fr">今回: <b>本筋は、社員寮・社宅など20室以上の建物を、こちらから持ち主に提案しに行く</b>。中規模・小規模(もう一人の提案)も並行して残す。</div><p class="sub">なぜ: 6室の拠点を10拠点つくっても、入居率95%で月約${f(10*6*q.ours)}万円(年${f(10*6*q.ours*12)}万円ほど)で、報酬2,000万円には届きません。1拠点を大きくして、棟数を抑えます。一方、小・中規模は、運営の実績とノウハウをつくる入口として、運営受託や一括借上で並行して進めます(1室あたりの収支は同じ)。ソーシャルアパートメントは20〜100室です。</p></div>
+ <div class="card"><b>3. 規模と攻め方</b><div class="fr">前回まで: 4〜15人の小さな拠点を多数</div><div class="fr">今回: <b>本筋は、社員寮・社宅など20室以上の建物を、こちらから持ち主に提案しに行く</b>。中規模・小規模(もう一人の提案)も並行して残す。</div><p class="sub">なぜ: 6室の拠点を10拠点つくっても、入居率95%で月約${f(10*6*q.ours)}万円(年${f(10*6*q.ours*12)}万円ほど)で、目標の収益には届きません。1拠点を大きくして、棟数を抑えます。一方、小・中規模は、運営の実績とノウハウをつくる入口として、運営受託や一括借上で並行して進めます(1室あたりの収支は同じ)。ソーシャルアパートメントは20〜100室です。</p></div>
  <div class="card"><b>4. 守りの考え方</b><p class="sub">かぼちゃの馬車の教訓から、家賃保証には慎重でした。今回も「大きな保証を当社が背負う」形はやめ、固定を相場基準に抑え、入居率が低いときの赤字を小さくします。</p></div>
  <div class="card"><b>契約の形(現行方針の3つに対応)</b><div class="sc"><table><tr><th>形</th><th>当社の収入</th><th>リスク</th></tr><tr><td>一括借上(固定+歩合)</td><td>運営の利益</td><td>入居率が低いと赤字</td></tr><tr><td>運営受託</td><td>売上の2割ほど</td><td>小さい(保証なし)</td></tr><tr><td>自社取得</td><td>賃料全体</td><td>融資・投資が大きい</td></tr></table></div><p class="sub" style="margin-top:6px">運営受託の2割は国土交通省の事例(管理委託費が満室賃料の21.6%)を参考。</p></div>
  ${chk()}
@@ -189,11 +192,11 @@ function chart(){
 }
 function cmpInternal(){
  const o=st.o/100,q=room(o);
- return `<div class="be"><div class="n">${f(BE()*100)}%</div><div class="t">黒字になる入居率<br>いま${st.o}% → <span class="chip ${q.ours>0?"g":"r"}">${q.ours>0?"黒字":"赤字"}</span></div></div>
+ return `<div class="k">部屋が何割うまると、お金はどうなる?(1室あたりの計算なので、規模が変わっても同じ)</div>
+ <div class="be"><div class="n">${f(BE()*100)}%</div><div class="t">この割合以上うまれば、毎月お金が余る<br>いま${st.o}% → <span class="chip ${q.ours>0?"g":"r"}">${q.ours>0?"毎月お金が余る":"毎月お金が足りない"}</span></div></div>
+ <div class="be" style="margin-top:8px"><div class="n">${BE12()>1?"100%超":f(BE12()*100)+"%"}</div><div class="t">この割合以上うまれば、1年で最初に出したお金(投資)が戻る</div></div>
+ <p class="sub" style="margin-top:8px">上の${f(BE()*100)}%(専門用語では損益分岐点)は、最初に出す投資(13万円/室)を取り戻すぶんを含みません(家賃${st.p}万・固定${st.f}万・経費人件費${f(C)}万の場合)。1年で取り戻すには${BE12()>1?"100%超":"約"+f(BE12()*100)+"%"}、2年かけてよいなら約${f((C+st.f+IVO/24/(1-SH))/st.p*100)}%。規模で変わるのは、そこまで届く難しさ(下の壁の表)と稼ぎの大きさです。</p>
  ${metrics(o,q)}
- <div class="k" style="margin-top:18px">損益分岐点(これ以上入居すれば黒字になる入居率)</div>
- <div class="cmp">${S.map(s=>`<div class="col"><div class="nm">${s.n}</div><div class="rm">${s.r}室</div><div class="v">${f(BE()*100)}%</div><div class="lb">以上で黒字</div><div class="sv ${st.o/100>=BE()?"pos":"neg"}">${st.o/100>=BE()?"いま黒字":"いま赤字"}</div></div>`).join("")}</div>
- <p class="sub" style="margin-top:8px">答え: <b>損益分岐点は入居率${f(BE()*100)}%</b>(家賃${st.p}万・固定${st.f}万・経費人件費${f(C)}万の場合)。1室あたりの計算なので、<b>規模が変わっても入居率の線は同じ</b>です。規模で変わるのは「そこまで届く難しさ」(下の壁の表)と、稼ぎの大きさです。</p>
  ${chart()}
  <div class="cg"><div class="tt">旧案との比べ(1室・月・万円)</div><div class="vs">${(()=>{const a=st.p*(o-.75)-C,b=q.ours,m=Math.max(Math.abs(a),Math.abs(b),1);const bar=v=>`<div class="tr"><div class="zero"></div><div class="fill" style="${v>=0?"left:50%;width:"+(v/m*48)+"%;background:#2f6b4a":"right:50%;width:"+(-v/m*48)+"%;background:#b3341f"}"></div></div>`;return `<div class="r1"><span>旧案</span>${bar(a)}<b class="${cl(a)}">${f(a)}</b></div><div class="r1"><span>新案</span>${bar(b)}<b class="${cl(b)}">${f(b)}</b></div>`})()}</div></div>`;
 }
@@ -203,7 +206,7 @@ function whyVis(){
  return `<div class="k">変えたこと</div><div class="chg">
  ${card("1 オーナーへの払い方","満室家賃の75〜80%を保証","相場に近い固定+歩合",`1室の月収支 <b class="neg">${f(a)}</b> → <b class="${cl(b)}">${f(b)}</b> 万円`)}
  ${card("2 改装などの投資","当社が全額(163万円/室)","オーナーが改装、当社は13万円/室",`回収 <b class="neg">できない</b> → <b>${b>0?f(IVO/b)+"か月":"―"}</b>`)}
- ${card("3 規模と攻め方","小さな拠点を多数","社員寮など大型を口説く(中・小も並行)",`6室×10拠点は年約${f(10*6*room(.95).ours*12)}万円 → 報酬2,000万円に約${Math.ceil(2600/12/room(.95).ours)}室`)}
+ ${card("3 規模と攻め方","小さな拠点を多数","社員寮など大型を口説く(中・小も並行)",`6室×10拠点は年約${f(10*6*room(.95).ours*12)}万円 → 目標の収益に約${Math.ceil(2600/12/room(.95).ours)}室`)}
  </div>`+fold("why","理由の詳細(文章)",why());
 }
 function ideaVis(){
@@ -221,11 +224,9 @@ function saVis(){
 }
 function metrics(o,q){
  const rows=[
-  ["月の収支","万円/月","毎月、当社の手元に残るお金",s=>{const m=s.r*q.ours;return `<div class="sv ${cl(m)}">${f(m)}</div>`}],
-  ["年の収支","万円/年","1年間で残るお金(月の12倍)",s=>{const m=s.r*q.ours*12;return `<div class="sv ${cl(m)}">${f(m)}</div>`}],
-  ["当社の投資","万円","最初に当社が出すお金(家具家電+開業)",s=>`<div class="sv">${f(s.r*IVO)}</div>`],
-  ["回収期間","か月","投資を月の収支で取り戻すまで",s=>{const m=s.r*q.ours;return `<div class="sv">${m>0?f(s.r*IVO/m):"―"}</div>`}],
-  ["報酬に必要な数","棟","二人の報酬2,000万円+本部費を賄うのに要る数",s=>{const n=need(o,s.r);return `<div class="sv">${n?n:"―"}</div>`}]];
+  ["年の収支(月)","万円/年","1年で当社の手元に残るお金。()内は1か月あたり",s=>{const m=s.r*q.ours;return `<div class="sv ${cl(m)}">${f(m*12)}</div><div class="lb">(月${f(m)}万円)</div>`}],
+  ["投資(回収期間)","万円","最初に当社が出すお金(家具家電+開業)。()内は取り戻すまでの月数",s=>{const m=s.r*q.ours;return `<div class="sv">${f(s.r*IVO)}</div><div class="lb">(${m>0?f(s.r*IVO/m)+"か月":"回収できず"})</div>`}],
+  ["目標に必要な棟数","棟","人件費・本部費を賄う収益の目標に要る数(前提に記載)",s=>{const n=need(o,s.r);return `<div class="sv">${n?n:"―"}</div>`}]];
  return `<div class="k">数字の意味(入居率${st.o}%の場合)</div>`+`<div class="cmp hd">${S.map(s=>`<div class="col"><div class="nm">${s.n}</div><div class="rm">${s.r}室</div></div>`).join("")}</div>`+rows.map(r=>`<div class="mt"><b>${r[0]}</b><span class="un">${r[1]}</span><span class="mn">${r[2]}</span></div><div class="cmp">${S.map(s=>`<div class="col">${r[3](s)}</div>`).join("")}</div>`).join("");
 }
 function walls(){
@@ -237,16 +238,55 @@ function walls(){
   ["運営の人手","清掃・入居者対応・募集",[1,2,2,3]],
   ["満室までの時間","入居者を集めきる",[1,2,2,3]],
   ["法規・消防","寄宿舎などの扱い(未確認)",[1,2,3,3]],
-  ["報酬に届くまでの棟数","小さいほど多く必要",[3,3,2,1]]];
+  ["目標に届くまでの棟数","小さいほど多く必要",[3,3,2,1]]];
  const top=["稼ぎが小さい(棟数が要る)","棟を増やし続ける人手","改装資金とオーナー交渉","法規と立ち上げ・資金"];
  return `<div class="k">規模ごとの難しさと、越えたい壁(当社の仮の見立て・未確認)</div><div class="cmp hd">${S.map(s=>`<div class="col"><div class="nm">${s.n}</div><div class="rm">${s.r}室</div></div>`).join("")}</div>`+
  W.map(w=>`<div class="mt"><b>${w[0]}</b><span class="mn">${w[1]}</span></div><div class="cmp">${w[2].map(v=>`<div class="col"><div class="lv" style="background:${L[v][1]}">${L[v][0]}</div></div>`).join("")}</div>`).join("")+
  `<div class="mt"><b>いちばんの壁</b></div><div class="cmp">${top.map(t=>`<div class="col"><div class="nm" style="color:var(--ink)">${t}</div></div>`).join("")}</div><p class="sub" style="margin-top:8px"><span style="color:#2f6b4a">●</span>易 <span style="color:#d8a400">●</span>中 <span style="color:#b3341f">●</span>難。段階はすべて当社の仮の見立てで、実際の物件・法規の確認で変わります。</p>`;
 }
+function roomTypes(){
+ const L={1:["#2f6b4a"],2:["#d8a400"],3:["#b3341f"]};
+ const T=["個室","間仕切り","カプセル"];
+ const R=[
+  ["寄宿舎の法規制のクリアしやすさ","建築士・消防署への確認が必要(未確認)",[["中","2"],["難","3"],["難","3"]]],
+  ["工事費","改装の重さ(金額は未確認)",[["高","3"],["中","2"],["中","2"]]],
+  ["定員","同じ広さで入れる人数",[["少","3"],["中","2"],["多","1"]]],
+  ["入居者の使い心地","音・においの気になりにくさ",[["良","1"],["中","2"],["弱","3"]]],
+  ["水まわりの足りなさ","お風呂・洗濯・トイレ",[["軽","1"],["中","2"],["重","3"]]]];
+ const dots=(n,c)=>"●".repeat(n).split("").map(()=>`<i style="color:${c}">●</i>`).join("");
+ const eq=(n,t)=>Array.from({length:n},()=>`<b class="eq">${t}</b>`).join("");
+ const D=[["個室",6],["間仕切り",9],["カプセル",14]];
+ return `<div class="k">部屋の作り方も、規模と並ぶ大事な分かれ道(当社の仮の見立て)</div><div class="cmp three hd">${T.map(t=>`<div class="col"><div class="rm">${t}</div></div>`).join("")}</div>`+
+ R.map(r=>`<div class="mt"><b>${r[0]}</b><span class="mn">${r[1]}</span></div><div class="cmp three">${r[2].map(v=>`<div class="col"><div class="lv" style="background:${L[v[1]][0]}">${v[0]}</div></div>`).join("")}</div>`).join("")+
+ `<div class="cg"><div class="tt">スケルトンにカプセルを詰めると、お風呂と洗濯が足りなくなる(イメージ図)</div>
+ <p class="sub">同じ広さに水まわり(浴・洗・便)を同じ数だけ置く場合の例です。人数は相対的なイメージで、実際の数は未確認です。</p>
+ ${D.map(d=>`<div class="bn"><span class="bl">${d[0]}</span><span class="pp">${dots(d[1],d[1]>=14?"#b3341f":d[1]>=9?"#d8a400":"#2f6b4a")}</span></div>`).join("")}
+ <div class="bn"><span class="bl">水まわり</span><span class="pp">${eq(1,"浴")}${eq(1,"洗")}${eq(1,"便")}</span></div>
+ <p class="sub">人(●)が増えても浴・洗・便の数は同じなので、1つを取り合う人数が増えます。増やす場合は、水まわりの工事と置き場所が別に要ります(費用・法規は未確認)。</p></div>
+ <p class="sub" style="margin-top:8px"><span style="color:#2f6b4a">●</span>やさしい <span style="color:#d8a400">●</span>中 <span style="color:#b3341f">●</span>きびしい。段階はすべて仮で、寄宿舎の扱い(個室・間仕切り・カプセルのどれが当たるか)は建築士・消防署への確認が先です。</p>`;
+}
+function reflect(){
+ const C={d:["反映","#2f6b4a"],p:["一部","#d8a400"],n:["今回追加","#c0692a"]};
+ const I=[
+  ["規模で分けて比べる","d","規模の比べ・壁の表"],
+  ["安定した収入を軸に","p","オーナーは固定賃料で安定。当社の収入は入居率しだい(正直に表示)"],
+  ["込み家賃(光熱費・家具家電つき)","d","前提・規模の比べ"],
+  ["ソーシャルアパートメントに寄せる","d","寄せ度・理念の項目"],
+  ["社員寮などを口説くのが本筋。中・小規模ももう一人の提案として残す","d","規模と攻め方"],
+  ["方丈記・持たない暮らし・つながり・自由な交流","d","理念の項目"],
+  ["意味のある設計・ワークショップ","d","理念の項目"],
+  ["寮母さんの食事は軌道に乗ってから","d","理念の項目"],
+  ["菌・アレルギーへの配慮","p","健康の項目(菌は公開情報の範囲。内容は未確認)"],
+  ["二人の肩書きは書かない","d","全体"],
+  ["報酬の目標額を繰り返さない","d","前提の1か所のみ"],
+  ["ビジュアル中心・規模比較・黒字ライン","d","上の比べ・グラフ"],
+  ["個室・間仕切り・カプセルと寄宿舎の法規","n","部屋の作り方(法規は未確認)"]];
+ return `<div class="k">これまでの話し合いを、どう反映したか(点検済み)</div><div class="rf">${I.map(x=>`<div class="ri"><span class="rs" style="background:${C[x[1]][1]}">${C[x[1]][0]}</span><div><b>${x[0]}</b><span class="mn">${x[2]}</span></div></div>`).join("")}</div>`;
+}
 function internalView(){
  const o=st.o/100;
- return `<div class="k">規模ごとの比べ(入居率はスライダーで変えられます)</div>`+cmpInternal()+walls()+whyVis()+ideaVis()+healthVis()+saVis()+
- fold("prem","前提・契約の形・経緯",`<div class="w"><b>前提(仮)</b><br>込み家賃${st.p}万円 ／ 経費1室月${OP}万円・人件費${HR}万円 ／ 固定賃料${st.f}万円/室(築古寮の相場賃料は月2〜4万円程度の推測。未確認) ／ 歩合は固定を払ったあとの利益の${SH*100}% ／ 当社投資は家具家電10万+開業3万/室 ／ 本部費は年600万円(仮) ／ 未算入: 借入返済・税・設計費・修繕・原状回復・入替時の空室・滞納・家具家電の買い替え。消防法・建築基準法の確認が先。</div>
+ return reflect()+`<div class="k">規模ごとの比べ(入居率はスライダーで変えられます)</div>`+cmpInternal()+walls()+roomTypes()+whyVis()+ideaVis()+healthVis()+saVis()+
+ fold("prem","前提・契約の形・経緯",`<div class="w"><b>前提(仮)</b><br>込み家賃${st.p}万円 ／ 経費1室月${OP}万円・人件費${HR}万円 ／ 固定賃料${st.f}万円/室(築古寮の相場賃料は月2〜4万円程度の推測。未確認) ／ 歩合は固定を払ったあとの利益の${SH*100}% ／ 当社投資は家具家電10万+開業3万/室 ／ 二人の報酬は年2,000万円・本部費は年600万円(仮)=必要棟数の目安の根拠 ／ 未算入: 借入返済・税・設計費・修繕・原状回復・入替時の空室・滞納・家具家電の買い替え。消防法・建築基準法の確認が先。</div>
  <div class="w"><b>契約の形(現行方針の3つ)</b><br>一括借上(固定+歩合): 運営の利益、入居率が低いと赤字 ／ 運営受託: 売上の2割ほど(国土交通省の事例で満室賃料の21.6%)、保証なしでリスク小 ／ 自社取得: 賃料全体、融資・投資が大きい。</div>
  <div class="w"><b>経緯</b><br>保証80%→75%(経費込みで赤字)→家賃を光熱費込みにして経費2.5万円・人件費1万円→同社型へ作り直し→保証をやめ、固定+歩合・オーナー改装へ(保証では全規模で赤字、当社が改装も持つと回収不能のため)。</div>`);
 }
@@ -255,7 +295,7 @@ function ownerView(){
  return `<div class="hero">築古の寮や社宅を、共用部のある交流型の住まいに再生し、当社が一括で借り上げて運営します。</div>
  <div class="k">規模ごとの、毎月のお受け取り(入居率${st.o}%の場合)</div>
  <div class="cmp">${S.map(s=>`<div class="col"><div class="nm">${s.n}</div><div class="rm">${s.r}室</div><div class="v">${f(s.r*st.f)}</div><div class="lb">固定(万円/月)</div><div class="sv pos">+${f(s.r*q.own)}</div><div class="lb">歩合の目安</div><div class="sv">${f(s.r*st.f*12)}</div><div class="lb">固定の年額(万円)</div><div class="sv">${f(s.r*REN)}</div><div class="lb">改装費の目安(万円)</div></div>`).join("")}</div>
- <p class="sub" style="margin-top:8px">固定は入居率にかかわらず毎月同額。歩合は、運営の利益(固定を払ったあと)の${SH*100}%で、入居率が低い月はなし。</p>
+ <p class="sub" style="margin-top:8px">固定は入居率にかかわらず毎月同額で、安定したお受け取りになります。歩合は、運営の利益(固定を払ったあと)の${SH*100}%で、入居率が低い月はなし。</p>
  <div class="k">こんな住まいにします</div>
  <div class="bd"><div class="bc"><div class="ic o">庵</div><div><b>持たない暮らしの豊かさ</b><span class="dot">込み家賃${st.p}万円・家具家電つき</span></div></div><div class="bc"><div class="ic o">縁</div><div><b>人とのつながり</b><span class="dot">共用部は24時間・強制なし</span></div></div><div class="bc"><div class="ic o">学</div><div><b>意味のある交流</b><span class="dot">診断・ワークショップ</span></div></div><div class="bc"><div class="ic o">任</div><div><b>運営はすべて当社</b><span class="dot">募集から清掃まで</span></div></div></div>`+
  fold("od","お支払い・改装・住まいの詳細",`<div class="card"><b>お支払いの考え方</b><p class="sub">固定賃料は、建物の相場賃料に近い水準(築古の寮で月2〜4万円程度の想定。未確認)を、物件ごとに相談して決めます。運営の上振れは、歩合で分け合います。</p></div>
