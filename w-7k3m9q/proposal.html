@@ -89,6 +89,8 @@ th:first-child,td:first-child{text-align:left}th{color:var(--sub);font-weight:60
 .more{width:100%;text-align:left;margin-top:8px;border-radius:14px;padding:10px 16px!important;font-size:14px!important;background:#fff}
 .fold{display:none;margin-top:8px}.fold.on{display:block}
 @media print{.fold{display:block!important}.more{display:none}.sl{display:none}}
+.mt{margin:14px 0 4px;font-size:13px}.mt b{font-size:14px}.mt .un{margin-left:6px;font-size:11px;color:var(--acc)}.mt .mn{display:block;font-size:11px;color:var(--sub);margin-top:1px}
+.cmp.hd{margin-top:6px}.lv{color:#fff;font:700 18px/1 serif;border-radius:10px;padding:8px 0}
 </style>
 </head>
 <body>
@@ -188,7 +190,10 @@ function chart(){
 function cmpInternal(){
  const o=st.o/100,q=room(o);
  return `<div class="be"><div class="n">${f(BE()*100)}%</div><div class="t">黒字になる入居率<br>いま${st.o}% → <span class="chip ${q.ours>0?"g":"r"}">${q.ours>0?"黒字":"赤字"}</span></div></div>
- <div class="cmp">${S.map(s=>{const m=s.r*q.ours,n=need(o,s.r);return `<div class="col"><div class="nm">${s.n}</div><div class="rm">${s.r}室</div><div class="v ${cl(m)}">${f(m)}</div><div class="lb">万円/月</div><div class="sv ${cl(m)}">${f(m*12)}</div><div class="lb">万円/年</div><div class="sv">${f(s.r*IVO)}</div><div class="lb">当社の投資(万円)</div><div class="sv">${m>0?f(s.r*IVO/m)+"か月":"―"}</div><div class="lb">回収</div><div class="sv">${n?n+"棟":"―"}</div><div class="lb">報酬2,000万円に必要な数</div></div>`}).join("")}</div>
+ ${metrics(o,q)}
+ <div class="k" style="margin-top:18px">損益分岐点(これ以上入居すれば黒字になる入居率)</div>
+ <div class="cmp">${S.map(s=>`<div class="col"><div class="nm">${s.n}</div><div class="rm">${s.r}室</div><div class="v">${f(BE()*100)}%</div><div class="lb">以上で黒字</div><div class="sv ${st.o/100>=BE()?"pos":"neg"}">${st.o/100>=BE()?"いま黒字":"いま赤字"}</div></div>`).join("")}</div>
+ <p class="sub" style="margin-top:8px">答え: <b>損益分岐点は入居率${f(BE()*100)}%</b>(家賃${st.p}万・固定${st.f}万・経費人件費${f(C)}万の場合)。1室あたりの計算なので、<b>規模が変わっても入居率の線は同じ</b>です。規模で変わるのは「そこまで届く難しさ」(下の壁の表)と、稼ぎの大きさです。</p>
  ${chart()}
  <div class="cg"><div class="tt">旧案との比べ(1室・月・万円)</div><div class="vs">${(()=>{const a=st.p*(o-.75)-C,b=q.ours,m=Math.max(Math.abs(a),Math.abs(b),1);const bar=v=>`<div class="tr"><div class="zero"></div><div class="fill" style="${v>=0?"left:50%;width:"+(v/m*48)+"%;background:#2f6b4a":"right:50%;width:"+(-v/m*48)+"%;background:#b3341f"}"></div></div>`;return `<div class="r1"><span>旧案</span>${bar(a)}<b class="${cl(a)}">${f(a)}</b></div><div class="r1"><span>新案</span>${bar(b)}<b class="${cl(b)}">${f(b)}</b></div>`})()}</div></div>`;
 }
@@ -214,9 +219,33 @@ function saVis(){
  const it=[["規模","o"],["物件の取り方","o"],["入居者像","o"],["共用部","t"],["込み家賃","t"],["運営の直営","t"],["集客","t"],["食・暮らし","t"],["稼働率","x"]];
  return `<div class="k">ソーシャルアパートメントに、どこまで寄せられた?</div><div class="sa">${it.map(x=>`<span class="${x[1]}">${x[0]}</span>`).join("")}</div><p class="sub" style="margin-top:8px"><span style="color:var(--pos)">●</span> 寄せた　<span style="color:#d8a400">●</span> 一部　<span style="color:var(--neg)">●</span> まだ(稼働率は実績なし)</p>`+fold("sa","項目ごとの比較と対策(詳細)",chk());
 }
+function metrics(o,q){
+ const rows=[
+  ["月の収支","万円/月","毎月、当社の手元に残るお金",s=>{const m=s.r*q.ours;return `<div class="sv ${cl(m)}">${f(m)}</div>`}],
+  ["年の収支","万円/年","1年間で残るお金(月の12倍)",s=>{const m=s.r*q.ours*12;return `<div class="sv ${cl(m)}">${f(m)}</div>`}],
+  ["当社の投資","万円","最初に当社が出すお金(家具家電+開業)",s=>`<div class="sv">${f(s.r*IVO)}</div>`],
+  ["回収期間","か月","投資を月の収支で取り戻すまで",s=>{const m=s.r*q.ours;return `<div class="sv">${m>0?f(s.r*IVO/m):"―"}</div>`}],
+  ["報酬に必要な数","棟","二人の報酬2,000万円+本部費を賄うのに要る数",s=>{const n=need(o,s.r);return `<div class="sv">${n?n:"―"}</div>`}]];
+ return `<div class="k">数字の意味(入居率${st.o}%の場合)</div>`+`<div class="cmp hd">${S.map(s=>`<div class="col"><div class="nm">${s.n}</div><div class="rm">${s.r}室</div></div>`).join("")}</div>`+rows.map(r=>`<div class="mt"><b>${r[0]}</b><span class="un">${r[1]}</span><span class="mn">${r[2]}</span></div><div class="cmp">${S.map(s=>`<div class="col">${r[3](s)}</div>`).join("")}</div>`).join("");
+}
+function walls(){
+ const L={1:["易","#2f6b4a"],2:["中","#d8a400"],3:["難","#b3341f"]};
+ const W=[
+  ["物件の見つけやすさ","数が多いのは小さな建物",[1,2,3,3]],
+  ["改装費・オーナーの資金","1室約150万円×室数",[1,2,3,3]],
+  ["オーナーとの交渉","個人か、会社の稟議か",[1,2,2,3]],
+  ["運営の人手","清掃・入居者対応・募集",[1,2,2,3]],
+  ["満室までの時間","入居者を集めきる",[1,2,2,3]],
+  ["法規・消防","寄宿舎などの扱い(未確認)",[1,2,3,3]],
+  ["報酬に届くまでの棟数","小さいほど多く必要",[3,3,2,1]]];
+ const top=["稼ぎが小さい(棟数が要る)","棟を増やし続ける人手","改装資金とオーナー交渉","法規と立ち上げ・資金"];
+ return `<div class="k">規模ごとの難しさと、越えたい壁(当社の仮の見立て・未確認)</div><div class="cmp hd">${S.map(s=>`<div class="col"><div class="nm">${s.n}</div><div class="rm">${s.r}室</div></div>`).join("")}</div>`+
+ W.map(w=>`<div class="mt"><b>${w[0]}</b><span class="mn">${w[1]}</span></div><div class="cmp">${w[2].map(v=>`<div class="col"><div class="lv" style="background:${L[v][1]}">${L[v][0]}</div></div>`).join("")}</div>`).join("")+
+ `<div class="mt"><b>いちばんの壁</b></div><div class="cmp">${top.map(t=>`<div class="col"><div class="nm" style="color:var(--ink)">${t}</div></div>`).join("")}</div><p class="sub" style="margin-top:8px"><span style="color:#2f6b4a">●</span>易 <span style="color:#d8a400">●</span>中 <span style="color:#b3341f">●</span>難。段階はすべて当社の仮の見立てで、実際の物件・法規の確認で変わります。</p>`;
+}
 function internalView(){
  const o=st.o/100;
- return `<div class="k">規模ごとの比べ(入居率はスライダーで変えられます)</div>`+cmpInternal()+whyVis()+ideaVis()+healthVis()+saVis()+
+ return `<div class="k">規模ごとの比べ(入居率はスライダーで変えられます)</div>`+cmpInternal()+walls()+whyVis()+ideaVis()+healthVis()+saVis()+
  fold("prem","前提・契約の形・経緯",`<div class="w"><b>前提(仮)</b><br>込み家賃${st.p}万円 ／ 経費1室月${OP}万円・人件費${HR}万円 ／ 固定賃料${st.f}万円/室(築古寮の相場賃料は月2〜4万円程度の推測。未確認) ／ 歩合は固定を払ったあとの利益の${SH*100}% ／ 当社投資は家具家電10万+開業3万/室 ／ 本部費は年600万円(仮) ／ 未算入: 借入返済・税・設計費・修繕・原状回復・入替時の空室・滞納・家具家電の買い替え。消防法・建築基準法の確認が先。</div>
  <div class="w"><b>契約の形(現行方針の3つ)</b><br>一括借上(固定+歩合): 運営の利益、入居率が低いと赤字 ／ 運営受託: 売上の2割ほど(国土交通省の事例で満室賃料の21.6%)、保証なしでリスク小 ／ 自社取得: 賃料全体、融資・投資が大きい。</div>
  <div class="w"><b>経緯</b><br>保証80%→75%(経費込みで赤字)→家賃を光熱費込みにして経費2.5万円・人件費1万円→同社型へ作り直し→保証をやめ、固定+歩合・オーナー改装へ(保証では全規模で赤字、当社が改装も持つと回収不能のため)。</div>`);
