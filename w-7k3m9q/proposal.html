@@ -143,7 +143,7 @@ function health(){
  <div class="w"><b>費用と収支</b><br>調湿・換気の改装費、共用キッチンの専用保管、体験の費用は、まだ収支に入っていません(未算入)。</div>`;
 }
 function chk(){
- const M={o:"○ 寄せた",t:"△ 一部",x:"× まだ"};
+ const M={o:"○ 近い",t:"△ 一部",x:"× 違う・未設計"};
  const rows=[
   ["規模","20〜100室(約50棟・約3,000室)","24/50/100室が本筋。戸建て6室は帯の外(並行)","o","同社の帯に合わせた。小さい拠点は、実績づくりの入口として残す。"],
   ["共用部","ラウンジ、ワークスペース、シアター、スタジオ、屋上テラスなど。24時間利用","「共用部を豪華に」の方針はあるが、仕様も費用も未設計(30万円/室は仮置き)","t","物件ごとに共用部の仕様を決めて見積もる。費用はオーナー負担の改装に含める想定。"],
@@ -155,8 +155,8 @@ function chk(){
   ["入居者","20〜30代前半、男女ほぼ半々","若者の頑張りを支える住まい。ターゲットは近い","o","大学生・若手社会人の需要は未検証。"],
   ["食・暮らし","(公開情報では食事の記載なし。未確認)","食事提供(寮母さん)は、軌道に乗ってから、または大きな物件のみ","t","同社と同じく、まずは食事なしで始める。食の収支は未算入で、始めるときに単価と人件費を検証する。"]
  ];
- return `<div class="k">ソーシャルアパートメントに、どこまで寄せられているか</div>
- <div class="card"><b>点検の結果</b><p class="sub">寄せられているのは、規模・物件の取り方・入居者像。まだ寄せられていないのは、稼働率の実績、共用部の設計、初期費用や料金の見せ方、集客の仕組み。うち独自の強みは、方丈記にもとづく持たない暮らしの思想と、交流・ワークショップの設計です(食事提供は軌道に乗ってから)。</p></div>`+rows.map(x=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b>${x[0]}</b><span class="un" style="white-space:nowrap">${M[x[3]]}</span></div><div class="fr">同社: ${x[1]}</div><div class="fr">うち: ${x[2]}</div><p class="sub" style="margin-top:4px">${x[4]}</p></div>`).join("")+`<p class="sub">同社の情報は公式サイトと公開記事によるもので、契約形態や収支の詳細は未確認です。</p>`;
+ return `<div class="k">事例との比較: ソーシャルアパートメントと、うちの計画</div>
+ <div class="card"><b>点検の結果</b><p class="sub">同社と近いのは、規模・物件の取り方・入居者像。まだ違うのは、稼働率の実績、共用部の設計、初期費用や料金の見せ方、集客の仕組み。うち独自の強みは、方丈記にもとづく持たない暮らしの思想と、交流・ワークショップの設計です(食事提供は軌道に乗ってから)。</p></div>`+rows.map(x=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b>${x[0]}</b><span class="un" style="white-space:nowrap">${M[x[3]]}</span></div><div class="fr">同社: ${x[1]}</div><div class="fr">うち: ${x[2]}</div><p class="sub" style="margin-top:4px">${x[4]}</p></div>`).join("")+`<p class="sub">同社の情報は公式サイトと公開記事によるもので、契約形態や収支の詳細は未確認です。</p>`;
 }
 function why(){
  const q=room(.95),p=st.p,F=st.f;
@@ -164,7 +164,7 @@ function why(){
  <div class="hero">オーナーへの「満室家賃の保証」をやめ、「相場に近い固定賃料+歩合」に変えます。改装はオーナー、運営と家具家電は当社。これで1室ごとに黒字になります。</div>
  <div class="k">変えないこと(二人のやりたいこと)</div>
  <div class="keep"><b>理念</b> 持たない暮らしの豊かさ、人とのつながり、自由な交流。若者の頑張りを支える交流型の住まい。食事提供は、軌道に乗ってから(または大きな物件のみ)。単なる楽しい仕掛けではなく、意味のある交流を。</div>
- <div class="keep"><b>共用部を豪華に</b> 個室は絞り、共用部で学びと交流をつくる。理想はソーシャルアパートメント。</div>
+ <div class="keep"><b>共用部を豪華に</b> 個室は絞り、共用部で学びと交流をつくる。事例はソーシャルアパートメント。</div>
  <div class="keep"><b>込みの家賃</b> 光熱費・家具家電込みで身軽に暮らせる。</div>
  <div class="keep"><b>広げる目標</b> 3年で10拠点。大型は果敢に。</div>
  <div class="k">変えたこと、そして理由(前回までの案との違い)</div>
@@ -220,7 +220,7 @@ function healthVis(){
 }
 function saVis(){
  const it=[["規模","o"],["物件の取り方","o"],["入居者像","o"],["共用部","t"],["込み家賃","t"],["運営の直営","t"],["集客","t"],["食・暮らし","t"],["稼働率","x"]];
- return `<div class="k">ソーシャルアパートメントに、どこまで寄せられた?</div><div class="sa">${it.map(x=>`<span class="${x[1]}">${x[0]}</span>`).join("")}</div><p class="sub" style="margin-top:8px"><span style="color:var(--pos)">●</span> 寄せた　<span style="color:#d8a400">●</span> 一部　<span style="color:var(--neg)">●</span> まだ(稼働率は実績なし)</p>`+fold("sa","項目ごとの比較と対策(詳細)",chk());
+ return `<div class="k">事例との比較: ソーシャルアパートメントと、どこが近く、どこが違うか</div><div class="sa">${it.map(x=>`<span class="${x[1]}">${x[0]}</span>`).join("")}</div><p class="sub" style="margin-top:8px"><span style="color:var(--pos)">●</span> 近い　<span style="color:#d8a400">●</span> 一部　<span style="color:var(--neg)">●</span> 違う・未設計(稼働率は実績なし)</p>`+fold("sa","項目ごとの比較と対策(詳細)",chk());
 }
 function metrics(o,q){
  const rows=[
@@ -271,7 +271,7 @@ function reflect(){
   ["規模で分けて比べる","d","規模の比べ・壁の表"],
   ["安定した収入を軸に","p","オーナーは固定賃料で安定。当社の収入は入居率しだい(正直に表示)"],
   ["込み家賃(光熱費・家具家電つき)","d","前提・規模の比べ"],
-  ["ソーシャルアパートメントに寄せる","d","寄せ度・理念の項目"],
+  ["事例(ソーシャルアパートメント)と比べる","d","事例との比較の項目"],
   ["社員寮などを口説くのが本筋。中・小規模ももう一人の提案として残す","d","規模と攻め方"],
   ["方丈記・持たない暮らし・つながり・自由な交流","d","理念の項目"],
   ["意味のある設計・ワークショップ","d","理念の項目"],
@@ -310,7 +310,7 @@ function render(){
  document.body.classList.toggle("internal",st.a==="internal");
  document.getElementById("ttl").innerHTML=st.a==="owner"?"眠っている建物を、<br>人が集まる住まいに。":"なぜ計画が変わったか<br>と、新しい収支";
  document.getElementById("dt").textContent="2026-12-21 ／ 案・数字はすべて仮 ／ 非公開";
- document.getElementById("m").innerHTML=st.a==="owner"?ownerView():internalView();
+ document.getElementById("m").innerHTML=(st.a==="owner"?ownerView():internalView()).replace(/ソーシャルアパートメント/g,'<a href="https://www.social-apartment.com/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">ソーシャルアパートメント</a>');
  document.getElementById("ov").textContent=st.o+"%";
  for(const [id,key,cv] of [["aud","a",x=>x],["rt","p",Number],["fx","f",Number]])
   document.querySelectorAll("#"+id+" button").forEach(b=>b.setAttribute("aria-pressed",cv(b.dataset.v)===st[key]));
