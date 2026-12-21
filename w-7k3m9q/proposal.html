@@ -39,23 +39,76 @@ th:first-child,td:first-child{text-align:left}th{color:var(--sub);font-weight:60
 .un{background:#fff3cf;border-radius:6px;padding:0 7px;font-size:12px;color:#8a6d00}
 .in{display:none}body.internal .in{display:block}body.internal .out{display:none}
 @media print{.bar{display:none}.card,.num{box-shadow:none;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.k{font:600 11px/1 sans-serif;letter-spacing:.22em;color:var(--acc);margin:26px 0 10px}
+.cmp{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.col{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center}
+.col .nm{font-size:11px;color:var(--sub);line-height:1.3}
+.col .rm{font:700 16px/1.2 "Hiragino Mincho ProN","Yu Mincho",serif;margin:2px 0 8px}
+.col .v{font:700 21px/1.15 "Hiragino Mincho ProN","Yu Mincho",serif}
+.col .lb{font-size:9.5px;color:var(--sub);margin-top:1px;line-height:1.2}
+.col .sv{font:700 14px/1.3 serif;margin-top:10px}
+.col.hi{border-color:var(--acc);box-shadow:0 0 0 2px rgba(192,105,42,.15)}
+.be{display:flex;align-items:center;gap:14px;background:var(--soft);border-radius:18px;padding:14px 18px;margin:0 0 12px}
+.be .n{font:700 38px/1 "Hiragino Mincho ProN","Yu Mincho",serif;color:var(--acc)}
+.be .t{font-size:13px;color:var(--sub);line-height:1.5}
+.chip{display:inline-block;border-radius:99px;padding:1px 10px;font-size:12px;font-weight:700;color:#fff}
+.chip.g{background:var(--pos)}.chip.r{background:var(--neg)}.chip.y{background:#b89200}
+.sl{display:flex;align-items:center;gap:8px;font-size:13px;width:100%}
+.sl input{flex:1;accent-color:#c0692a}
+.chart{background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px;margin:12px 0}
+.chart svg{width:100%;height:auto;display:block}
+.lg{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--sub);padding:2px 8px 4px}
+.lg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.chg{display:grid;gap:10px}
+.cg{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.cg .tt{font:600 12px/1 sans-serif;letter-spacing:.12em;color:var(--acc);margin-bottom:8px}
+.cg .fl{display:flex;align-items:center;gap:8px}
+.cg .fr1{flex:1;font-size:12px;color:var(--sub);text-decoration:line-through;line-height:1.4}
+.cg .to1{flex:1.2;font-size:14px;font-weight:700;line-height:1.4}
+.ar2{color:var(--acc);font-size:18px}
+.cg .res{margin-top:8px;font-size:13px;background:var(--soft);border-radius:10px;padding:6px 10px}
+.bd{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;display:flex;gap:10px;align-items:center}
+.ic{flex:none;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font:600 18px serif}
+.ic.o{background:var(--acc)}
+.bc b{font-size:13px;line-height:1.3;display:block}
+.dot{font-size:11px;color:var(--sub)}
+.dot em{font-style:normal;letter-spacing:1px;color:var(--acc)}
+.sa{display:flex;flex-wrap:wrap;gap:6px}
+.sa span{font-size:12px;border-radius:99px;padding:3px 10px;background:#fff;border:1px solid var(--line)}
+.sa span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#ccc}
+.sa .o:before{background:var(--pos)}.sa .t:before{background:#d8a400}.sa .x:before{background:var(--neg)}
+.vs{display:grid;gap:6px;font-size:12px}
+.vs .r1{display:flex;align-items:center;gap:8px}
+.vs .r1>span{width:64px;flex:none;color:var(--sub)}
+.vs .tr{flex:1;position:relative;height:20px;background:#f1eadf;border-radius:6px}
+.vs .zero{position:absolute;left:50%;top:0;bottom:0;width:1px;background:#999}
+.vs .fill{position:absolute;top:2px;bottom:2px;border-radius:4px}
+.vs b{width:52px;text-align:right;flex:none}
+.more{width:100%;text-align:left;margin-top:8px;border-radius:14px;padding:10px 16px!important;font-size:14px!important;background:#fff}
+.fold{display:none;margin-top:8px}.fold.on{display:block}
+@media print{.fold{display:block!important}.more{display:none}.sl{display:none}}
 </style>
 </head>
 <body>
 <header><p style="margin:0 0 8px"><a href="index.html" style="color:#7a7167;font-size:13px">← 二人用ページ(ねらい)へ</a></p><h1 id="ttl"></h1><p id="dt"></p></header>
 <div class="bar"><div>
-<div class="seg aud" id="aud"><button data-v="internal" aria-pressed="true">社内向け(なぜ変わったか+収支)</button><button data-v="owner" aria-pressed="false">オーナー向け</button></div>
-<div class="seg" id="sz"><button data-v="6" aria-pressed="false">戸建て6室</button><button data-v="24" aria-pressed="true">24室</button><button data-v="50" aria-pressed="false">50室</button><button data-v="100" aria-pressed="false">100室</button></div>
+<div class="seg aud" id="aud"><button data-v="internal" aria-pressed="true">社内向け</button><button data-v="owner" aria-pressed="false">オーナー向け</button></div>
 <div class="seg" id="rt"><button data-v="7" aria-pressed="false">込み家賃7万</button><button data-v="8" aria-pressed="true">8万</button><button data-v="10" aria-pressed="false">10万</button></div>
 <div class="seg" id="fx"><button data-v="2" aria-pressed="false">固定2.0万</button><button data-v="2.7" aria-pressed="true">2.7万</button><button data-v="3.5" aria-pressed="false">3.5万</button></div>
+<div class="sl">入居率 <input type="range" id="oc" min="60" max="100" step="1" value="95"> <b id="ov">95%</b></div>
 </div></div>
 <main id="m"></main>
 <script>
-const OP=2.5,HR=1.0,C=OP+HR,SH=.2,REN=150,IVO=13;
-let st={a:"internal",k:24,p:8,f:2.7};
+const OP=2.5,HR=1.0,C=OP+HR,SH=.2,REN=150,IVO=13,IVT=163;
+const S=[{n:"戸建て",r:6,c:"#b9a68f"},{n:"小型",r:24,c:"#d9a46b"},{n:"中型",r:50,c:"#c0692a"},{n:"大型",r:100,c:"#6e3510"}];
+let st={a:"internal",p:8,f:2.7,o:95,open:{}};
 const f=x=>(Math.round(x*10)/10).toLocaleString("ja-JP");
 const cl=v=>v<0?"neg":v>0?"pos":"";
 const room=o=>{const pre=st.p*o-C-st.f;return{pre,own:pre>0?pre*SH:0,ours:pre>0?pre*(1-SH):pre}};
+const BE=()=>(C+st.f)/st.p;
+const fold=(id,t,h)=>`<button class="more" data-f="${id}">${t} ${st.open[id]?"－":"＋"}</button><div class="fold ${st.open[id]?"on":""}" id="f-${id}">${h}</div>`;
 function ideals(){
  const M={d:"反映した",p:"案を入れた",n:"これから"};
  const rows=[
@@ -117,43 +170,86 @@ function why(){
  <div class="card"><b>契約の形(現行方針の3つに対応)</b><div class="sc"><table><tr><th>形</th><th>当社の収入</th><th>リスク</th></tr><tr><td>一括借上(固定+歩合)</td><td>運営の利益</td><td>入居率が低いと赤字</td></tr><tr><td>運営受託</td><td>売上の2割ほど</td><td>小さい(保証なし)</td></tr><tr><td>自社取得</td><td>賃料全体</td><td>融資・投資が大きい</td></tr></table></div><p class="sub" style="margin-top:6px">運営受託の2割は国土交通省の事例(管理委託費が満室賃料の21.6%)を参考。</p></div>
  ${chk()}
  <div class="k">新しいモデルの収支(下のボタンで規模・家賃・固定賃料を切り替え)</div>`}
+
+function need(o,k){const r=room(o).ours;return r>0?Math.ceil(2600/12/r/k):null}
+function chart(){
+ const W=340,H=190,L=34,R=44,T=10,B=24,xs=o=>L+(o-.6)/.4*(W-L-R);
+ let vals=[];S.forEach(s=>{[.6,1].forEach(o=>vals.push(s.r*room(o).ours))});
+ const mx=Math.max(...vals,10),mn=Math.min(...vals,-10),ys=v=>T+(mx-v)/(mx-mn)*(H-T-B);
+ let g=`<rect x="${xs(BE())}" y="${T}" width="${xs(1)-xs(BE())}" height="${H-T-B}" fill="#2f6b4a" opacity=".08"/>`;
+ g+=`<line x1="${L}" x2="${W-R}" y1="${ys(0)}" y2="${ys(0)}" stroke="#999" stroke-width="1"/>`;
+ [.6,.7,.8,.9,1].forEach(o=>{g+=`<text x="${xs(o)}" y="${H-6}" font-size="10" fill="#7a7167" text-anchor="middle">${Math.round(o*100)}%</text>`});
+ [mx,0,mn].forEach(v=>{g+=`<text x="${L-4}" y="${ys(v)+3}" font-size="9" fill="#7a7167" text-anchor="end">${f(v)}</text>`});
+ S.forEach(s=>{let pts=[];for(let o=.6;o<=1.001;o+=.02)pts.push(xs(o)+","+ys(s.r*room(o).ours));g+=`<polyline fill="none" stroke="${s.c}" stroke-width="2.4" points="${pts.join(" ")}"/>`;const e=s.r*room(1).ours;g+=`<text x="${xs(1)+4}" y="${ys(e)+3}" font-size="10" fill="${s.c}" font-weight="700">${s.r}室</text>`});
+ g+=`<line x1="${xs(st.o/100)}" x2="${xs(st.o/100)}" y1="${T}" y2="${H-B}" stroke="#2b2622" stroke-dasharray="3 3"/>`;
+ g+=`<line x1="${xs(BE())}" x2="${xs(BE())}" y1="${T}" y2="${H-B}" stroke="#c0692a" stroke-width="1.5"/>`;
+ return `<div class="chart"><svg viewBox="0 0 ${W} ${H}">${g}</svg><div class="lg">${S.map(s=>`<span><i style="background:${s.c}"></i>${s.n}${s.r}室</span>`).join("")}<span>縦の黒線=いまの入居率</span></div></div>`;
+}
+function cmpInternal(){
+ const o=st.o/100,q=room(o);
+ return `<div class="be"><div class="n">${f(BE()*100)}%</div><div class="t">黒字になる入居率<br>いま${st.o}% → <span class="chip ${q.ours>0?"g":"r"}">${q.ours>0?"黒字":"赤字"}</span></div></div>
+ <div class="cmp">${S.map(s=>{const m=s.r*q.ours,n=need(o,s.r);return `<div class="col"><div class="nm">${s.n}</div><div class="rm">${s.r}室</div><div class="v ${cl(m)}">${f(m)}</div><div class="lb">万円/月</div><div class="sv ${cl(m)}">${f(m*12)}</div><div class="lb">万円/年</div><div class="sv">${f(s.r*IVO)}</div><div class="lb">当社の投資(万円)</div><div class="sv">${m>0?f(s.r*IVO/m)+"か月":"―"}</div><div class="lb">回収</div><div class="sv">${n?n+"棟":"―"}</div><div class="lb">報酬2,000万円に必要な数</div></div>`}).join("")}</div>
+ ${chart()}
+ <div class="cg"><div class="tt">旧案との比べ(1室・月・万円)</div><div class="vs">${(()=>{const a=st.p*(o-.75)-C,b=q.ours,m=Math.max(Math.abs(a),Math.abs(b),1);const bar=v=>`<div class="tr"><div class="zero"></div><div class="fill" style="${v>=0?"left:50%;width:"+(v/m*48)+"%;background:#2f6b4a":"right:50%;width:"+(-v/m*48)+"%;background:#b3341f"}"></div></div>`;return `<div class="r1"><span>旧案</span>${bar(a)}<b class="${cl(a)}">${f(a)}</b></div><div class="r1"><span>新案</span>${bar(b)}<b class="${cl(b)}">${f(b)}</b></div>`})()}</div></div>`;
+}
+function whyVis(){
+ const o=st.o/100,a=st.p*(o-.75)-C,b=room(o).ours;
+ const card=(t,fr,to,res)=>`<div class="cg"><div class="tt">${t}</div><div class="fl"><div class="fr1">${fr}</div><div class="ar2">→</div><div class="to1">${to}</div></div><div class="res">${res}</div></div>`;
+ return `<div class="k">変えたこと</div><div class="chg">
+ ${card("1 オーナーへの払い方","満室家賃の75〜80%を保証","相場に近い固定+歩合",`1室の月収支 <b class="neg">${f(a)}</b> → <b class="${cl(b)}">${f(b)}</b> 万円`)}
+ ${card("2 改装などの投資","当社が全額(163万円/室)","オーナーが改装、当社は13万円/室",`回収 <b class="neg">できない</b> → <b>${b>0?f(IVO/b)+"か月":"―"}</b>`)}
+ ${card("3 規模と攻め方","小さな拠点を多数","社員寮など大型を口説く(中・小も並行)",`6室×10拠点は年約${f(10*6*room(.95).ours*12)}万円 → 報酬2,000万円に約${Math.ceil(2600/12/room(.95).ours)}室`)}
+ </div>`+fold("why","理由の詳細(文章)",why());
+}
+function ideaVis(){
+ const L={d:"反映",p:"案",n:"これから",w:"軌道に乗ってから"};
+ const it=[["庵","持たない暮らしの豊かさ","d"],["縁","人とのつながり","d"],["交","自由な交流","p"],["学","ワークショップ","p"],["食","寮母さんの食事","w"],["名","いおり(庵)","n"]];
+ return `<div class="k">会議の理念は、どこに入った?</div><div class="bd">${it.map(x=>`<div class="bc"><div class="ic ${x[2]==="d"?"o":""}">${x[0]}</div><div><b>${x[1]}</b><span class="dot">${L[x[2]]}</span></div></div>`).join("")}</div><p class="sub" style="margin-top:8px">楽しいだけでなく、<b>意味が組み込まれた</b>交流を大事にします。</p>`+fold("ideals","理念の反映・詳細",ideals());
+}
+function healthVis(){
+ const it=[["住","湿気・換気・建材",3],["場","共用部の清掃と換気",2],["食","共用キッチンの混入対策",3],["体","体験は学びまで",1],["菌","公開情報の範囲だけ",1]];
+ return `<div class="k">健康・アレルギーへの配慮と、根拠の強さ</div><div class="bd">${it.map(x=>`<div class="bc"><div class="ic">${x[0]}</div><div><b>${x[1]}</b><span class="dot"><em>${"●".repeat(x[2])}${"○".repeat(3-x[2])}</em></span></div></div>`).join("")}</div><p class="sub" style="margin-top:8px">●が多いほど根拠が強い。医療的な効果はうたいません。</p>`+fold("health","配慮の設計・出典(詳細)",health());
+}
+function saVis(){
+ const it=[["規模","o"],["物件の取り方","o"],["入居者像","o"],["共用部","t"],["込み家賃","t"],["運営の直営","t"],["集客","t"],["食・暮らし","t"],["稼働率","x"]];
+ return `<div class="k">ソーシャルアパートメントに、どこまで寄せられた?</div><div class="sa">${it.map(x=>`<span class="${x[1]}">${x[0]}</span>`).join("")}</div><p class="sub" style="margin-top:8px"><span style="color:var(--pos)">●</span> 寄せた　<span style="color:#d8a400">●</span> 一部　<span style="color:var(--neg)">●</span> まだ(稼働率は実績なし)</p>`+fold("sa","項目ごとの比較と対策(詳細)",chk());
+}
+function internalView(){
+ const o=st.o/100;
+ return `<div class="k">規模ごとの比べ(入居率はスライダーで変えられます)</div>`+cmpInternal()+whyVis()+ideaVis()+healthVis()+saVis()+
+ fold("prem","前提・契約の形・経緯",`<div class="w"><b>前提(仮)</b><br>込み家賃${st.p}万円 ／ 経費1室月${OP}万円・人件費${HR}万円 ／ 固定賃料${st.f}万円/室(築古寮の相場賃料は月2〜4万円程度の推測。未確認) ／ 歩合は固定を払ったあとの利益の${SH*100}% ／ 当社投資は家具家電10万+開業3万/室 ／ 本部費は年600万円(仮) ／ 未算入: 借入返済・税・設計費・修繕・原状回復・入替時の空室・滞納・家具家電の買い替え。消防法・建築基準法の確認が先。</div>
+ <div class="w"><b>契約の形(現行方針の3つ)</b><br>一括借上(固定+歩合): 運営の利益、入居率が低いと赤字 ／ 運営受託: 売上の2割ほど(国土交通省の事例で満室賃料の21.6%)、保証なしでリスク小 ／ 自社取得: 賃料全体、融資・投資が大きい。</div>
+ <div class="w"><b>経緯</b><br>保証80%→75%(経費込みで赤字)→家賃を光熱費込みにして経費2.5万円・人件費1万円→同社型へ作り直し→保証をやめ、固定+歩合・オーナー改装へ(保証では全規模で赤字、当社が改装も持つと回収不能のため)。</div>`);
+}
+function ownerView(){
+ const o=st.o/100,q=room(o);
+ return `<div class="hero">築古の寮や社宅を、共用部のある交流型の住まいに再生し、当社が一括で借り上げて運営します。</div>
+ <div class="k">規模ごとの、毎月のお受け取り(入居率${st.o}%の場合)</div>
+ <div class="cmp">${S.map(s=>`<div class="col"><div class="nm">${s.n}</div><div class="rm">${s.r}室</div><div class="v">${f(s.r*st.f)}</div><div class="lb">固定(万円/月)</div><div class="sv pos">+${f(s.r*q.own)}</div><div class="lb">歩合の目安</div><div class="sv">${f(s.r*st.f*12)}</div><div class="lb">固定の年額(万円)</div><div class="sv">${f(s.r*REN)}</div><div class="lb">改装費の目安(万円)</div></div>`).join("")}</div>
+ <p class="sub" style="margin-top:8px">固定は入居率にかかわらず毎月同額。歩合は、運営の利益(固定を払ったあと)の${SH*100}%で、入居率が低い月はなし。</p>
+ <div class="k">こんな住まいにします</div>
+ <div class="bd"><div class="bc"><div class="ic o">庵</div><div><b>持たない暮らしの豊かさ</b><span class="dot">込み家賃${st.p}万円・家具家電つき</span></div></div><div class="bc"><div class="ic o">縁</div><div><b>人とのつながり</b><span class="dot">共用部は24時間・強制なし</span></div></div><div class="bc"><div class="ic o">学</div><div><b>意味のある交流</b><span class="dot">診断・ワークショップ</span></div></div><div class="bc"><div class="ic o">任</div><div><b>運営はすべて当社</b><span class="dot">募集から清掃まで</span></div></div></div>`+
+ fold("od","お支払い・改装・住まいの詳細",`<div class="card"><b>お支払いの考え方</b><p class="sub">固定賃料は、建物の相場賃料に近い水準(築古の寮で月2〜4万円程度の想定。未確認)を、物件ごとに相談して決めます。運営の上振れは、歩合で分け合います。</p></div>
+ <div class="card"><b>改装について(案)</b><p class="sub">改装・共用部の整備はオーナーさまのご負担、家具・家電と開業の準備は当社。改装費の目安は1室約150万円(物件の状態で大きく変わります)。入居率${st.o}%の場合の年間のお受け取りは1室約${f((st.f+q.own)*12)}万円で、改装費に対する年間の利回りの目安は約${f((st.f+q.own)*12/REN*100)}%(未確認の仮置き)。</p></div>
+ <div class="card"><b>大切にしていること</b><p class="sub">持たない暮らしの豊かさ、人とのつながり、自由な交流。企画は、楽しいだけでなく意味のあるものにします。湿気・カビ・換気に気を配り、アレルギーのある方にも暮らしやすい環境を目指します(効果の保証はしません)。</p></div>
+ <div class="card"><b>プライベートと交流を両立</b><p class="sub">個室は共用部と分け、ラウンジ・ワークスペース・キッチンなどを24時間使える形に。駅から遠い、築年数が古いといった弱みも、共用部とコミュニティで補います。</p></div>
+ <div class="card"><b>運営はすべて当社</b><p class="sub">募集・入居手続き・清掃・入居者対応・コミュニティづくりまで。入居者向けのアプリで連絡します。</p></div>
+ <div class="card"><b>こんな建物が向いています</b><p class="sub">企業の寮・社宅、学生寮、一棟マンション、使われていない旅館や事務所の居抜きなど、20〜100室ほどの建物。</p></div>`)+
+ fold("ou","未確認・未決定",`<div class="w">固定賃料の水準(相場賃料) ／ 契約期間・見直し条件 ／ 改装費の分担 ／ 修繕と原状回復の分担 ／ 消防法・建築基準法への適合(寄宿舎に当たる場合) ／ 物件ごとの実際の室数と賃料</div>`);
+}
 function render(){
- const k=st.k,p=st.p,F=st.f,q=room(.95);
  document.body.classList.toggle("internal",st.a==="internal");
  document.getElementById("ttl").innerHTML=st.a==="owner"?"眠っている建物を、<br>人が集まる住まいに。":"なぜ計画が変わったか<br>と、新しい収支";
  document.getElementById("dt").textContent="2026-12-21 ／ 案・数字はすべて仮 ／ 非公開";
- let h=`<div class="k">${k}室${k===6?" ／ 一軒家":""}</div>`;
- if(st.a==="owner"){
-  const fx=k*F;
-  h+=`<div class="hero">築古の寮や社宅を、共用部のある交流型の住まいに再生し、当社が一括で借り上げて運営します。</div>
-  <div class="card"><div class="sub">毎月のお支払い(固定賃料)</div><div class="big">${f(fx)}<small>万円/月</small></div><div class="sub">1室${F}万円 × ${k}室。入居率にかかわらず毎月同額(案)。年間 ${f(fx*12)}万円。</div></div>
-  <div class="card"><div class="sub">さらに、入居が好調な場合の歩合(目安)</div><div class="row" style="margin-top:8px"><div class="num"><span>入居率85%</span><b>+${f(k*room(.85).own)}万円/月</b></div><div class="num"><span>入居率95%</span><b>+${f(k*q.own)}万円/月</b></div></div><p class="sub" style="margin-top:6px">運営の利益(固定賃料を払ったあと)の${SH*100}%を、歩合としてお支払いします。入居率が低い月は歩合なし(固定のみ)。</p></div>
-  <div class="card"><b>お支払いの考え方</b><p class="sub">固定賃料は、建物の相場賃料に近い水準(築古の寮で月2〜4万円程度の想定。未確認)を、物件ごとに相談して決めます。運営の上振れは、歩合で分け合います。</p></div>
-  <div class="card"><b>改装について(案)</b><p class="sub">改装・共用部の整備はオーナーさまのご負担、家具・家電と開業の準備は当社、という分担を想定しています。改装費の目安は1室あたり約150万円(${k}室で${f(k*REN)}万円)、物件の状態で大きく変わります。固定賃料に歩合を加えた年間のお受け取りは、1室あたり約${f((F+q.own)*12)}万円(入居率95%の場合)。改装費に対する年間の利回りの目安は約${f((F+q.own)*12/REN*100)}%です(未確認の仮置き)。</p></div>
-  <div class="k">こんな住まいにします(案)</div>
-  <div class="card"><b>プライベートと交流を両立</b><p class="sub">個室は共用部と分け、ラウンジ・ワークスペース・キッチンなどを24時間使える形に。駅から遠い、築年数が古い、といった弱みも、共用部とコミュニティで補います。</p></div>
-  <div class="card"><b>大切にしていること</b><p class="sub">持たない暮らしの豊かさ、人とのつながり、自由な交流。企画は、楽しいだけでなく意味のあるものにします。湿気・カビ・換気に気を配り、アレルギーのある方にも暮らしやすい環境を目指します(効果の保証はしません)。気の向いたときだけ交われる、押しつけのない住まい。入居時の診断や、人生を見つめるワークショップ、月1回の交流会などを企画します(案)。</p></div>
-  <div class="card"><b>込みの家賃で、身軽に暮らせる</b><p class="sub">光熱費・家具家電・共用部の利用を込みにした家賃(月${p}万円)。荷物が少なくても、すぐ暮らし始められます。</p></div>
-  <div class="card"><b>運営はすべて当社</b><p class="sub">募集・入居手続き・清掃・入居者対応・コミュニティづくりまで。入居者向けのアプリで連絡します。</p></div>
-  <div class="card"><b>こんな建物が向いています</b><p class="sub">企業の寮・社宅、学生寮、一棟マンション、使われていない旅館や事務所の居抜きなど、20〜100室ほどの建物。</p></div>
-  <div class="w"><b>未確認・未決定</b><br>固定賃料の水準(相場賃料) ／ 契約期間・見直し条件 ／ 改装費の分担 ／ 修繕と原状回復の分担 ／ 消防法・建築基準法への適合(寄宿舎に当たる場合) ／ 物件ごとの実際の室数と賃料</div>`;
- }else{
-  const mo=k*q.ours,inv=k*IVO;
-  h=why()+h;
-  h+=`<div class="hero">${k}室の収支(固定賃料${F}万円/室+歩合${SH*100}%)</div>
-  <div class="card"><div class="sub">入居率95%の当社の月収支</div><div class="big ${cl(mo)}">${f(mo)}<small>万円/月</small></div><div class="sub">当社の投資 ${f(inv)}万円(家具家電・開業費) ／ 回収 ${mo>0?f(inv/mo)+"か月":"できない"}</div></div>
-  <div class="card"><div class="sc"><table><tr><th>入居率</th><th>家賃収入</th><th>経費+人件費</th><th>オーナー固定</th><th>歩合</th><th>当社</th></tr>${[70,85,95].map(x=>{const r=room(x/100);return `<tr><td>${x}%</td><td>${f(k*p*x/100)}</td><td>${f(k*C)}</td><td>${f(k*F)}</td><td>${f(k*r.own)}</td><td class="${cl(r.ours)}"><b>${f(k*r.ours)}</b></td></tr>`}).join("")}</table></div><p class="sub" style="margin-top:6px">月・万円。黒字になる入居率は${f((C+F)/p*100)}%以上。同社の公開稼働率は96〜97.7%、うちは未実績。</p></div>
-  <div class="card"><b>旧案(満室家賃75%保証)との比較(入居率95%・1室あたり)</b><div class="sc"><table><tr><td>旧案: 保証75%・当社が改装も負担</td><td class="neg">${f(p*(.95-.75)-C)}万円/月</td></tr><tr><td>新案: 固定${F}万+歩合・オーナーが改装</td><td class="${cl(q.ours)}">${f(q.ours)}万円/月</td></tr></table></div></div>
-  <div class="card"><b>広げる計画(報酬は2人で2,000万円)</b><p class="sub">本部費は年600万円(仮)。年2,600万円の稼ぎに必要な室数は、入居率95%で約${q.ours>0?Math.ceil(2600/12/q.ours):"-"}室、85%で約${room(.85).ours>0?Math.ceil(2600/12/room(.85).ours):"届かない"}室。</p></div>
-  <div class="w"><b>経緯</b><br>保証80%→75%(経費込みで赤字)→家賃を光熱費込みにして経費2.5万円・人件費1万円に→同社型へ作り直し→<b>12/21、保証をやめ、固定+歩合・オーナー改装へ</b>(保証では全規模で赤字、当社が改装も持つと回収不能のため)。</div>
-  <div class="w"><b>前提(仮)</b><br>込み家賃${p}万円 ／ 経費1室月${OP}万円・人件費${HR}万円 ／ 固定賃料は築古寮の相場賃料(月2〜4万円程度は推測)を基準 ／ 当社投資は家具家電10万+開業3万/室 ／ 未算入: 借入返済・税・設計費・修繕・原状回復・入替時の空室・滞納・家具家電の買い替え。消防法・建築基準法の確認が先。</div>`;
- }
- document.getElementById("m").innerHTML=h;
- for(const [id,key,cv] of [["aud","a",x=>x],["sz","k",Number],["rt","p",Number],["fx","f",Number]])
+ document.getElementById("m").innerHTML=st.a==="owner"?ownerView():internalView();
+ document.getElementById("ov").textContent=st.o+"%";
+ for(const [id,key,cv] of [["aud","a",x=>x],["rt","p",Number],["fx","f",Number]])
   document.querySelectorAll("#"+id+" button").forEach(b=>b.setAttribute("aria-pressed",cv(b.dataset.v)===st[key]));
 }
-for(const [id,key,cv] of [["aud","a",x=>x],["sz","k",Number],["rt","p",Number],["fx","f",Number]])
+for(const [id,key,cv] of [["aud","a",x=>x],["rt","p",Number],["fx","f",Number]])
  document.getElementById(id).onclick=e=>{const b=e.target.closest("button");if(b){st[key]=cv(b.dataset.v);render()}};
+document.getElementById("oc").oninput=e=>{st.o=Number(e.target.value);render()};
+document.getElementById("m").onclick=e=>{const b=e.target.closest("button[data-f]");if(b){const i=b.dataset.f;st.open[i]=!st.open[i];render()}};
 render();
 </script>
 </body></html>
