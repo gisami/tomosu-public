@@ -113,6 +113,7 @@ const cl=v=>v<0?"neg":v>0?"pos":"";
 const room=o=>{const pre=st.p*o-C-st.f;return{pre,own:pre>0?pre*SH:0,ours:pre>0?pre*(1-SH):pre}};
 const BE=()=>(C+st.f)/st.p;
 const BE12=()=>(C+st.f+IVO/12/(1-SH))/st.p;
+const BE24=()=>(C+st.f+IVO/24/(1-SH))/st.p;
 const fold=(id,t,h)=>`<button class="more" data-f="${id}">${t} ${st.open[id]?"－":"＋"}</button><div class="fold ${st.open[id]?"on":""}" id="f-${id}">${h}</div>`;
 function ideals(){
  const M={d:"反映した",p:"案を入れた",n:"これから"};
@@ -194,8 +195,8 @@ function cmpInternal(){
  const o=st.o/100,q=room(o);
  return `<div class="k">部屋が何割うまると、お金はどうなる?(1室あたりの計算なので、規模が変わっても同じ)</div>
  <div class="be"><div class="n">${f(BE()*100)}%</div><div class="t">この割合以上うまれば、毎月お金が余る<br>いま${st.o}% → <span class="chip ${q.ours>0?"g":"r"}">${q.ours>0?"毎月お金が余る":"毎月お金が足りない"}</span></div></div>
- <div class="be" style="margin-top:8px"><div class="n">${BE12()>1?"100%超":f(BE12()*100)+"%"}</div><div class="t">この割合以上うまれば、1年で最初に出したお金(投資)が戻る</div></div>
- <p class="sub" style="margin-top:8px">上の${f(BE()*100)}%(専門用語では損益分岐点)は、最初に出す投資(13万円/室)を取り戻すぶんを含みません(家賃${st.p}万・固定${st.f}万・経費人件費${f(C)}万の場合)。1年で取り戻すには${BE12()>1?"100%超":"約"+f(BE12()*100)+"%"}、2年かけてよいなら約${f((C+st.f+IVO/24/(1-SH))/st.p*100)}%。規模で変わるのは、そこまで届く難しさ(下の壁の表)と稼ぎの大きさです。</p>
+ <div class="be" style="margin-top:8px"><div class="n">${BE24()>1?"100%超":f(BE24()*100)+"%"}</div><div class="t">この割合以上うまれば、<b>2年(標準)</b>で最初に出したお金(投資)が戻る</div></div>
+ <p class="sub" style="margin-top:8px">上の${f(BE()*100)}%(専門用語では損益分岐点)は、最初に出す投資(13万円/室)を取り戻すぶんを含みません(家賃${st.p}万・固定${st.f}万・経費人件費${f(C)}万の場合)。標準は2年で取り戻す前提です。1年で取り戻せるのは、入居率が${BE12()>1?"100%超":"約"+f(BE12()*100)+"%"}以上の「うまくいった場合」です。規模で変わるのは、そこまで届く難しさ(下の壁の表)と稼ぎの大きさです。</p>
  ${metrics(o,q)}
  ${chart()}
  <div class="cg"><div class="tt">旧案との比べ(1室・月・万円)</div><div class="vs">${(()=>{const a=st.p*(o-.75)-C,b=q.ours,m=Math.max(Math.abs(a),Math.abs(b),1);const bar=v=>`<div class="tr"><div class="zero"></div><div class="fill" style="${v>=0?"left:50%;width:"+(v/m*48)+"%;background:#2f6b4a":"right:50%;width:"+(-v/m*48)+"%;background:#b3341f"}"></div></div>`;return `<div class="r1"><span>旧案</span>${bar(a)}<b class="${cl(a)}">${f(a)}</b></div><div class="r1"><span>新案</span>${bar(b)}<b class="${cl(b)}">${f(b)}</b></div>`})()}</div></div>`;
@@ -225,7 +226,7 @@ function saVis(){
 function metrics(o,q){
  const rows=[
   ["年の収支(月)","万円/年","1年で当社の手元に残るお金。()内は1か月あたり",s=>{const m=s.r*q.ours;return `<div class="sv ${cl(m)}">${f(m*12)}</div><div class="lb">(月${f(m)}万円)</div>`}],
-  ["投資(回収期間)","万円","最初に当社が出すお金(家具家電+開業)。()内は取り戻すまでの月数",s=>{const m=s.r*q.ours;return `<div class="sv">${f(s.r*IVO)}</div><div class="lb">(${m>0?f(s.r*IVO/m)+"か月":"回収できず"})</div>`}],
+  ["投資(回収期間)","万円","最初に当社が出すお金(家具家電+開業)。()内は取り戻すまでの月数(標準は24か月)",s=>{const m=s.r*q.ours;return `<div class="sv">${f(s.r*IVO)}</div><div class="lb">(${m>0?f(s.r*IVO/m)+"か月":"回収できず"})</div>`}],
   ["目標に必要な棟数","棟","人件費・本部費を賄う収益の目標に要る数(前提に記載)",s=>{const n=need(o,s.r);return `<div class="sv">${n?n:"―"}</div>`}]];
  return `<div class="k">数字の意味(入居率${st.o}%の場合)</div>`+`<div class="cmp hd">${S.map(s=>`<div class="col"><div class="nm">${s.n}</div><div class="rm">${s.r}室</div></div>`).join("")}</div>`+rows.map(r=>`<div class="mt"><b>${r[0]}</b><span class="un">${r[1]}</span><span class="mn">${r[2]}</span></div><div class="cmp">${S.map(s=>`<div class="col">${r[3](s)}</div>`).join("")}</div>`).join("");
 }
