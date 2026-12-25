@@ -281,19 +281,56 @@ function reflect(){
   ["二人の肩書きは書かない","d","全体"],
   ["報酬の目標額を繰り返さない","d","前提の1か所のみ"],
   ["ビジュアル中心・規模比較・黒字ライン","d","上の比べ・グラフ"],
-  ["個室・間仕切り・カプセルと寄宿舎の法規","n","部屋の作り方(法規は未確認)"]];
+  ["個室・間仕切り・カプセルと寄宿舎の法規","d","部屋の作り方(法規は未確認)"],
+  ["本命は、社員寮・社宅を持て余す中堅企業への提案(12/21会議)","n","新しい節「12/21会議の方針」。正式に決まったかは未確認なので、仮の方針として載せた"],
+  ["サブリース5割・改装費を相手が持つ案","n","契約のイメージと、回収までの年数の試算(数字は仮)"],
+  ["2年で回収を基準にするか","p","議題にはあったが、会議での合意は読み取れず未確認。試算は2年を基準に表示"],
+  ["探す期間は3か月〜半年、見つからなければ小規模から","n","工程との食い違いも確認事項に(新しい節)"]];
  return `<div class="k">これまでの話し合いを、どう反映したか(点検済み)</div><div class="rf">${I.map(x=>`<div class="ri"><span class="rs" style="background:${C[x[1]][1]}">${C[x[1]][0]}</span><div><b>${x[0]}</b><span class="mn">${x[2]}</span></div></div>`).join("")}</div>`;
+}
+
+function dorm(){
+ const o=st.o/100,p=st.p,fx5=p*.5,pr5=p*o-C-fx5,be5=(C+fx5)/p,sp=p*o-C,mo=sp>0?REN/sp:null,cap=sp>0?sp*24:0,mo80=(p*.8-C)>0?REN/(p*.8-C):null;
+ const kv=(n,u,l)=>`<div class="num"><b>${n}</b><span>${u}</span><div class="sub" style="margin-top:4px">${l}</div></div>`;
+ return `<div class="k">12/21会議の方針(仮)</div>
+ <div class="hero">本命は、社員寮・社宅を持て余す中堅企業。「お金を生まない福利厚生」を、収益に変える提案です。</div>
+ <div class="w"><span class="un">仮の方針</span> 12/21の会議の内容を整理したものです。「社員寮を本命にする」「2年で回収を基準にする」が正式な決定かどうかは、<b>まだ未確認</b>(次回の会議で確認)。数字はすべて仮置きです。</div>
+ <div class="card"><b>だれに、何を提案するか</b>
+  <p class="sub" style="margin-top:6px">相手: 社員数百人・売上100億円未満の中堅企業で、毎年新卒をとり、若手の面倒を見たい人事担当がいる会社(会議内の見立て)。窓口は所有者側(人事・総務)。<br>
+  提案: 社員寮をリノベして交流型の寮にし、自社の若手も外部の入居者も入れて、収益に変える。相手は、負の資産が収益になり、若手の安心と交流も得られる(人的資本経営・若者への投資の話にも乗る)。当社は、初期投資を相手に持ってもらえれば、自己資金をほぼ使わずに始められる。</p></div>
+ <div class="k">契約のイメージ2つ(仮置き)</div>
+ <div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b>A. サブリース(一括借上)</b><span class="un">仮</span></div>
+  <p class="sub" style="margin-top:6px">例: 満室で100万円になる物件を、<b>5割の50万円</b>で借りる。空室でも払うので<b>リスクは当社</b>。入居率80%が目安(根拠は未確認)。管理会社として入る形は、手数料だけで旨味が少ない。</p>
+  <div class="row" style="margin-top:8px">${kv(f(be5*100)+"%","黒字になる入居率","5割を、1室の込み家賃"+p+"万円にあてはめた試算(経費・人件費"+f(C)+"万円を含む)")}${kv((pr5>=0?"+":"")+f(pr5),"1室・月・万円(入居率"+st.o+"%)","入居率80%だと "+f(p*.8-C-fx5)+" 万円")}</div>
+  <p class="sub" style="margin-top:8px">${be5>.9?"込み家賃8万円だと、5割(4万円)では、ほぼ満室でないと黒字になりません。5割の基準が「込み家賃」か「家賃のみ」かで結果が大きく変わるため、<b>次回、基準を確認</b>します。":"この条件では、入居率"+f(be5*100)+"%から黒字です。"}</p></div>
+ <div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b>B. 改装費を相手が持つ</b><span class="un">仮</span></div>
+  <p class="sub" style="margin-top:6px">相手が工事費を出し、<b>回収が終わるまで当社の利益はほぼなし</b>。その代わり、回収後(2年目から)は当社に有利な条件にする。回収が80%終わるまでは一定の分配率、終わったら別の分配率にする案、最低保証をつける案も出た(数字は未決)。相手は早く回収でき、当社は初期の持ち出しがない。</p>
+  <div class="row" style="margin-top:8px">${kv(mo?f(mo)+"か月":"回収できず","改装費"+REN+"万円/室の回収まで(入居率"+st.o+"%)","運営の利益(経費・人件費を引いた残り "+f(sp)+"万円/室・月)をすべて回収にあてた場合")}${kv(cap>0?f(cap)+"万円":"―","2年で回収できる改装費の上限(1室)","入居率80%だと "+(mo80?f(mo80)+"か月":"回収できず")+"(1室"+REN+"万円の場合)")}</div>
+  <p class="sub" style="margin-top:8px">${mo&&mo>24?"「2年で回収」には、改装費を1室約"+f(cap)+"万円以下に抑えるか、込み家賃を上げる必要があります(いまの仮置きは"+REN+"万円)。":"この条件なら、2年以内に回収できます。"}「2年で回収を基準にする」かは、<b>未確認</b>です。</p></div>
+ <div class="card"><b>当社のリスクと、相手の心配</b><p class="sub" style="margin-top:6px">当社: 空室のあいだも賃料を払い続けること。<br>相手: リノベだけして逃げないか、客付けと賃料の支払いが続くか。<br>共通の課題: 実績が弱い(集客・コミュニティ発信の実績を先に作る)/ 手放したい社員寮に出会えるか / 工務店・ハウスメーカーが社内ベンチャーで同じことを始める可能性。</p></div>
+ <div class="k">探し方と日程</div>
+ <div class="card"><p class="sub">探す期間は<b>3か月〜半年</b>。見つからなければ、小規模から段階的に(会議内の整理。正式な決定かは未確認)。<br>
+  <span class="un">要確認</span> 現行の工程は「2027-03〜5月に1号物件を開設」。いまから3か月〜半年探すと4〜7月ごろになり、工程とずれる可能性があります。<br>
+  <b>次回会議: 2027-01-13(水)20:30ごろ</b>(12/29の会議はなし)。<br>
+  次回までの宿題(担当は未定): ① 社員寮・社員寮を持つ会社のリストアップ ② 社員寮向けの提案資料 ③ コンセプト・運営の中身の持ち寄り。<br>
+  小規模(戸建て6人)は利益がほぼ出ない試算で、社員寮ベースなら寄宿舎の法規はいったん後回し(最終確認は専門家へ。未確認)。食事提供(寮母さん)は、軌道に乗ってから。</p></div>`;
 }
 function internalView(){
  const o=st.o/100;
- return reflect()+`<div class="k">規模ごとの比べ(入居率はスライダーで変えられます)</div>`+cmpInternal()+walls()+roomTypes()+whyVis()+ideaVis()+healthVis()+saVis()+
+ return dorm()+reflect()+`<div class="k">規模ごとの比べ(入居率はスライダーで変えられます)</div>`+cmpInternal()+walls()+roomTypes()+whyVis()+ideaVis()+healthVis()+saVis()+
  fold("prem","前提・契約の形・経緯",`<div class="w"><b>前提(仮)</b><br>込み家賃${st.p}万円 ／ 経費1室月${OP}万円・人件費${HR}万円 ／ 固定賃料${st.f}万円/室(築古寮の相場賃料は月2〜4万円程度の推測。未確認) ／ 歩合は固定を払ったあとの利益の${SH*100}% ／ 当社投資は家具家電10万+開業3万/室 ／ 二人の報酬は年2,000万円・本部費は年600万円(仮)=必要棟数の目安の根拠 ／ 未算入: 借入返済・税・設計費・修繕・原状回復・入替時の空室・滞納・家具家電の買い替え。消防法・建築基準法の確認が先。</div>
  <div class="w"><b>契約の形(現行方針の3つ)</b><br>一括借上(固定+歩合): 運営の利益、入居率が低いと赤字 ／ 運営受託: 売上の2割ほど(国土交通省の事例で満室賃料の21.6%)、保証なしでリスク小 ／ 自社取得: 賃料全体、融資・投資が大きい。</div>
  <div class="w"><b>経緯</b><br>保証80%→75%(経費込みで赤字)→家賃を光熱費込みにして経費2.5万円・人件費1万円→同社型へ作り直し→保証をやめ、固定+歩合・オーナー改装へ(保証では全規模で赤字、当社が改装も持つと回収不能のため)。</div>`);
 }
 function ownerView(){
  const o=st.o/100,q=room(o);
- return `<div class="hero">築古の寮や社宅を、共用部のある交流型の住まいに再生し、当社が一括で借り上げて運営します。</div>
+ const spl=st.p*o-C,moo=spl>0?REN/spl:null;
+ return `<div class="hero">使われていない社員寮・社宅を、人が集まる交流型の住まいに。お金を生まない福利厚生を、収益に変えませんか。</div>
+ <p class="sub">共用部のある交流型の住まいに再生し、当社が運営します(一括借上、または改装費をご負担いただく形)。</p>
+ <div class="card"><b>こんなお悩みはありませんか</b><p class="sub" style="margin-top:6px">社員寮・社宅が、社員から月1〜3万円ほどしか取れず、会社にとっては維持費だけがかかる(数字は未確認)。若手の安心と交流の場にはしたい。<br>→ 自社の若手も、外部の入居者も入る住まいにして、収益を生む形に変える提案です。</p></div>
+ <div class="k">契約の形(2つの案。どちらも相談のうえ決めます)</div>
+ <div class="card"><b>案A: 当社が一括で借り上げる</b><p class="sub" style="margin-top:6px">毎月、一定の賃料をお受け取りいただけます。入居率が上がれば、運営の利益の一部も分け合います。空室のリスクは当社が負います。</p></div>
+ <div class="card"><b>案B: 改装費をご負担いただき、早く回収</b><p class="sub" style="margin-top:6px">改装費をお出しいただき、回収が終わるまでは運営の利益をお渡しします。回収後は、あらためて条件を相談します。入居率${st.o}%の場合、1室${REN}万円の改装費の回収は、約${moo?f(moo)+"か月":"―"}の目安です(未確認の仮置き)。最低保証をつける案もあります。</p></div>
  <div class="k">規模ごとの、毎月のお受け取り(入居率${st.o}%の場合)</div>
  <div class="cmp">${S.map(s=>`<div class="col"><div class="nm">${s.n}</div><div class="rm">${s.r}室</div><div class="v">${f(s.r*st.f)}</div><div class="lb">固定(万円/月)</div><div class="sv pos">+${f(s.r*q.own)}</div><div class="lb">歩合の目安</div><div class="sv">${f(s.r*st.f*12)}</div><div class="lb">固定の年額(万円)</div><div class="sv">${f(s.r*REN)}</div><div class="lb">改装費の目安(万円)</div></div>`).join("")}</div>
  <p class="sub" style="margin-top:8px">固定は入居率にかかわらず毎月同額で、安定したお受け取りになります。歩合は、運営の利益(固定を払ったあと)の${SH*100}%で、入居率が低い月はなし。</p>
@@ -310,7 +347,7 @@ function ownerView(){
 function render(){
  document.body.classList.toggle("internal",st.a==="internal");
  document.getElementById("ttl").innerHTML=st.a==="owner"?"眠っている建物を、<br>人が集まる住まいに。":"なぜ計画が変わったか<br>と、新しい収支";
- document.getElementById("dt").textContent="2026-12-21 ／ 案・数字はすべて仮 ／ 非公開";
+ document.getElementById("dt").textContent="2026-12-25 更新(12/21会議の方針を反映) ／ 案・数字はすべて仮 ／ 非公開";
  document.getElementById("m").innerHTML=(st.a==="owner"?ownerView():internalView()).replace(/ソーシャルアパートメント/g,'<a href="https://www.social-apartment.com/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">ソーシャルアパートメント</a>');
  document.getElementById("ov").textContent=st.o+"%";
  for(const [id,key,cv] of [["aud","a",x=>x],["rt","p",Number],["fx","f",Number]])
